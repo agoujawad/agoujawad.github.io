@@ -643,7 +643,13 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
 .vidov { position: fixed; inset: 0; z-index: 80; background: #000; display: flex; align-items: center; justify-content: center; }
 .vidov[hidden] { display: none; }
 .vidov video { width: 100%; height: 100%; object-fit: contain; background: #000; }
-.vid-x { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 1; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.vid-lang { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background: radial-gradient(circle at 50% 30%, #0f5d6b, #08182b 70%); color: #fff; text-align: center; }
+.vid-lang[hidden] { display: none; }
+.vid-lang b { font-size: 1.15rem; }
+.vid-lang small { opacity: .75; margin-bottom: 10px; }
+.vid-lang button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: min(280px, 100%); padding: 14px 20px; border: 1px solid rgb(255 255 255 / .45); border-radius: 99px; background: rgb(255 255 255 / .12); color: #fff; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.vid-lang button svg { width: 18px; height: 18px; }
+.vid-x { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .2); color: #fff; font: inherit; font-size: 1.7rem; line-height: 1; cursor: pointer; }
 .ct-btn { width: 100%; font: inherit; text-align: left; cursor: pointer; }
 .sp-by { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
 .sp-by img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: #0b1a2b; }
@@ -755,7 +761,10 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
   </div>
   <div class="vidov" id="vidov" role="dialog" aria-label="Vidéo de présentation" hidden>
     <button type="button" class="vid-x" id="vid-x" aria-label="Fermer la vidéo">×</button>
-    <video id="vid" controls playsinline preload="none" poster="video/apercu.jpg" controlslist="nofullscreen nodownload noplaybackrate" disablepictureinpicture></video>
+    <div class="vid-lang" id="vid-lang"><b>Choisissez la langue</b><small lang="ar" dir="rtl">اختر لغة الفيديو</small>
+      <button type="button" data-l="fr"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Français</button>
+      <button type="button" data-l="ar" lang="ar"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>العربية</button></div>
+    <video id="vid" controls playsinline preload="none" poster="video/apercu-fr.jpg" controlslist="nofullscreen nodownload noplaybackrate" disablepictureinpicture></video>
   </div>
   <section class="splash" id="splash" aria-label="Accueil">
     <div class="sp-glow" aria-hidden="true"></div>
@@ -2900,8 +2909,11 @@ window.campagnes = (() => {
 })();
 
 // ---- Vidéo de présentation (fichier local, chargé seulement à l’ouverture) ----
-function openVid() { const v = $('#vid'); if (!v.getAttribute('src')) v.src = 'video/presentation.mp4'; $('#vidov').hidden = false; v.play().catch(() => {}); }
+// Deux versions : français et arabe. La langue est choisie à chaque ouverture.
+function openVid() { const v = $('#vid'); v.pause(); $('#vid-lang').hidden = false; $('#vidov').hidden = false; }
+function playVid(l) { const v = $('#vid'), src = 'video/presentation-' + l + '.mp4'; if (v.getAttribute('src') !== src) { v.poster = 'video/apercu-' + l + '.jpg'; v.src = src; } $('#vid-lang').hidden = true; v.play().catch(() => {}); }
 function closeVid() { const v = $('#vid'); v.pause(); $('#vidov').hidden = true; }
+document.querySelectorAll('#vid-lang [data-l]').forEach(b => b.addEventListener('click', () => playVid(b.dataset.l)));
 $('#sp-vid').addEventListener('click', openVid);
 $('#ab-vid').addEventListener('click', openVid);
 $('#vid-x').addEventListener('click', closeVid);
