@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FF8A65">
+<meta name="description" content="Aide-mémoire hors ligne pour les prestataires de planification familiale au Maroc. Application non officielle.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PF'Assist">
+<title>PF'Assist</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="splash" aria-hidden="true">
+  <div class="sp-pan"><div class="sp-grain"></div>
+    <div class="sp-center">
+    <svg class="sp-mark" viewBox="120 110 290 300"><defs><mask id="spm"><rect x="0" y="0" width="512" height="512" fill="#fff"/><circle cx="300" cy="226" r="104" fill="#000"/></mask></defs>
+      <circle class="sp-moon" cx="250" cy="270" r="124" fill="#fff" mask="url(#spm)"/>
+      <g class="sp-child"><circle cx="290" cy="238" r="24" fill="#FFCE6B"/><path d="M250 306 C250 278 268 268 290 268 C312 268 330 278 330 306 Z" fill="#FFCE6B"/></g>
+      <polygon class="sp-star" fill="#FFCE6B" points="368.0,114.0 373.9,119.9 382.1,119.9 382.1,128.1 388.0,134.0 382.1,139.9 382.1,148.1 373.9,148.1 368.0,154.0 362.1,148.1 353.9,148.1 353.9,139.9 348.0,134.0 353.9,128.1 353.9,119.9 362.1,119.9"/></svg>
+    <div class="sp-name">PF<span class="ap">’</span><span>Assist</span></div>
+    <div class="sp-tag">Décider juste, conseiller mieux · PF Maroc</div>
+    </div>
+  </div>
+  <div class="sp-below">
+    <div class="sp-ver" id="spVer">Version 1.0</div>
+    <div class="sp-ldr"><i></i></div>
+    <div class="sp-foot"><div class="sp-by">Conçu et développé par</div><span class="jd">Jawa<span class="jd-d">D<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L17 7" stroke="#22C55E" stroke-width="4.2" stroke-linecap="square" fill="none"/><path d="M9 4 H20 V15 Z" fill="#22C55E"/></svg></span>ev</span><div class="sp-legal">Non officiel · Hors ligne · Aucune donnée collectée</div></div>
+  </div>
+</div>
+<header class="appbar" id="appbar">
+  <button class="iconbtn" id="backbtn" type="button" aria-label="Retour" hidden></button>
+  <div class="ab-title" id="abtitle">PF'Assist</div>
+</header>
+<main id="view"></main>
+<nav class="tabbar" id="tabbar" aria-label="Navigation"></nav>
+<div id="modal"></div>
+<script src="js/methods.js"></script>
+<script src="js/mec.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

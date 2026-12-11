@@ -1,0 +1,30 @@
+{
+ "name": "PF'Assist",
+ "short_name": "PF'Assist",
+ "description": "Aide-mémoire hors ligne pour la planification familiale au Maroc (non officiel).",
+ "lang": "fr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "theme_color": "#FF8A65",
+ "background_color": "#FF8A65",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
