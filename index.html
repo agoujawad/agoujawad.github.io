@@ -166,6 +166,12 @@ a.app:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -24px rgb(19 
 .go { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 600; font-size: .85rem; }
 .app-pf { --c: #c2457c; }
 .app-pf .go { background: #fbe9f0; color: #a63a69; }
+.soon { --c: #5b5fc7; }
+.soon .go { background: #ecebfb; color: #4a4db0; }
+.screen.next { display: grid; place-items: center; align-content: center; gap: 10px; background: linear-gradient(170deg, #8ec5ff, #5b5fc7 55%, #24204f); color: #fff; text-align: center; font-size: .62rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.qmark { display: grid; place-items: center; width: 46%; aspect-ratio: 1; border-radius: 22%; background: rgb(255 255 255 / .16); border: 1.5px dashed rgb(255 255 255 / .7); font-size: 1.5rem; font-weight: 700; letter-spacing: 0; }
+.app .head .qicon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: #ecebfb; border: 1.5px dashed #9a9ce0; color: #5b5fc7; font-weight: 700; font-size: 1.1rem; }
+@media (max-width: 819px) { .app .head .qicon { width: 34px; height: 34px; border-radius: 10px; } .qmark { font-size: 1.1rem; } }
 
 /* Bande turquoise */
 .band { position: relative; color: #fff; background: linear-gradient(120deg, #11a3a8, #2a8fe0); }
@@ -297,6 +303,14 @@ footer .motto { margin-bottom: 8px; font-size: .8rem; font-weight: 600; letter-s
         <span class="go">Ouvrir l’application →</span>
       </div>
     </a>
+    <div class="app soon rv" aria-disabled="true">
+      <div class="mini"><div class="screen next"><span class="qmark">?</span>Bientôt</div></div>
+      <div>
+        <div class="head"><span class="qicon" aria-hidden="true">?</span><div><span class="tag">Nouvelle application</span><h3>Nom à venir</h3></div></div>
+        <p>Une nouvelle application est en cours de réalisation. Son nom et son contenu seront dévoilés très bientôt.</p>
+        <span class="go">En préparation</span>
+      </div>
+    </div>
   </div>
 </section>
 
