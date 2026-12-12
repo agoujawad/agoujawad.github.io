@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Questions-réponses · Vaccin’Assist</title>
+<meta name="description" content="Livre de questions-réponses sur la vaccination pour les professionnels de santé : calendrier 2025, rattrapage, contre-indications, chaîne du froid, MAPI, Td, vitamines et séance. Chaque réponse cite son guide PNI. Outil personnel, non officiel.">
+<meta name="theme-color" content="#0a86d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Mise en page : bandeau Vaccin'Assist, barre d'outils (recherche, thèmes, mode), puis une carte par question */
+:root {
+  --bg: #eef4f5; --surface: #ffffff; --surface-2: #e6eff1; --line: #d3e1e4;
+  --ink: #10262e; --muted: #557079;
+  --grad-a: #00b5a3; --grad-b: #0a7fc4; --accent: #0a8f9a;
+  --ok: #157a4a; --ok-bg: #dff3e8; --warn: #a3580a; --warn-bg: #fdf0dc; --star: #d99a06;
+  --font-brand: "Montserrat Alternates", "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1a20; --surface: #12262e; --surface-2: #183039; --line: #24414b;
+  --ink: #e5f1f3; --muted: #93adb5; --accent: #34c6c0;
+  --ok: #5fd896; --ok-bg: #133827; --warn: #f2b25c; --warn-bg: #3a2a12; --star: #f5c443; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0b1a20; --surface: #12262e; --surface-2: #183039; --line: #24414b;
+  --ink: #e5f1f3; --muted: #93adb5; --accent: #34c6c0;
+  --ok: #5fd896; --ok-bg: #133827; --warn: #f2b25c; --warn-bg: #3a2a12; --star: #f5c443; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 40px; display: grid; gap: 12px; }
+header.band { background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); color: #fff; border-radius: 0 0 26px 26px; }
+header.band .in { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 22px; display: grid; gap: 6px; }
+h1 { margin: 0; font-family: var(--font-display); font-size: 1.55rem; line-height: 1.2; text-wrap: balance; }
+header p { margin: 0; font-size: .9rem; opacity: .92; max-width: 60ch; }
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 700; font-size: .85rem; padding: 6px 12px 6px 10px; border-radius: 99px; background: rgb(255 255 255 / .18); border: 1px solid rgb(255 255 255 / .35); margin-bottom: 4px; }
+
+/* Barre d'outils collante */
+.tools { padding: 12px 0 2px; display: grid; gap: 10px; }
+.search { position: relative; }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.search input { font: inherit; font-size: 1rem; width: 100%; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 38px 11px 38px; }
+.search .clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--muted); font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 1px; }
+.themes { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.themes::-webkit-scrollbar { display: none; }
+.themes button { flex: none; font: inherit; font-size: .8rem; font-weight: 700; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.themes button .dot { width: 8px; height: 8px; border-radius: 50%; }
+.themes button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.themes button[aria-pressed="true"] .dot { box-shadow: 0 0 0 2px var(--surface); }
+.row { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.seg { display: inline-grid; grid-auto-flow: column; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.seg button { font: inherit; font-size: .82rem; font-weight: 700; border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .12); }
+.btn { font: inherit; font-weight: 700; font-size: .82rem; border: 1px solid var(--line); border-radius: 99px; padding: 7px 14px; cursor: pointer; color: var(--ink); background: var(--surface); display: inline-flex; gap: 6px; align-items: center; }
+.btn svg { width: 16px; height: 16px; }
+.btn.primary { border: 0; color: #fff; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); }
+.count { font-size: .8rem; color: var(--muted); font-weight: 600; }
+
+/* Bandeau du mode Testez-vous */
+.quiz { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; display: flex; gap: 10px 16px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.quiz b { font-family: var(--font-display); }
+.quiz .sc { display: flex; gap: 14px; font-size: .85rem; font-weight: 700; }
+.quiz .sc .k { color: var(--ok); } .quiz .sc .r { color: var(--warn); }
+.qbtns { display: flex; gap: 6px; flex-wrap: wrap; }
+.qbtns .btn { padding: 6px 12px; font-size: .78rem; }
+.bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; flex-basis: 100%; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); width: 0; transition: width .3s; }
+
+/* Cartes */
+.list { display: grid; gap: 10px; }
+.qa { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; display: grid; gap: 8px; border-left: 5px solid var(--tc); scroll-margin-top: 12px; }
+.qa .top { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.qa .tag { font-size: .7rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tc); display: flex; gap: 8px; align-items: center; }
+.qa .tag .n { font-family: var(--font-mono); color: var(--muted); font-weight: 600; letter-spacing: 0; }
+.qa h2 { margin: 0; font-family: var(--font-display); font-size: 1.02rem; line-height: 1.35; font-weight: 700; }
+.star { border: 0; background: transparent; cursor: pointer; padding: 4px; border-radius: 50%; color: var(--muted); line-height: 0; }
+.star svg { width: 22px; height: 22px; }
+.star[aria-pressed="true"] { color: var(--star); }
+.star[aria-pressed="true"] svg path { fill: currentColor; }
+.ans { font-size: .92rem; }
+.ans p { margin: 0 0 6px; } .ans p:last-child { margin-bottom: 0; }
+.ans ul, .ans ol { margin: 0 0 6px; padding-left: 20px; } .ans li { margin: 2px 0; }
+.ans ul:last-child, .ans ol:last-child { margin-bottom: 0; }
+.src { font-size: .76rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; }
+.src a { color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.reveal { font: inherit; font-weight: 700; font-size: .88rem; border: 1.5px dashed var(--line); background: var(--surface-2); color: var(--ink); border-radius: 14px; padding: 14px; cursor: pointer; width: 100%; }
+.judge { display: flex; gap: 8px; flex-wrap: wrap; }
+.judge button { font: inherit; font-size: .82rem; font-weight: 700; border-radius: 99px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.judge .k[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.judge .r[aria-pressed="true"] { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); }
+mark { background: color-mix(in srgb, var(--star) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.grp { margin: 10px 0 0; font-family: var(--font-display); font-size: .95rem; color: var(--tc); display: flex; align-items: center; gap: 8px; }
+.grp::after { content: ''; flex: 1; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--tc) 30%, transparent); }
+.empty { text-align: center; color: var(--muted); padding: 30px 10px; font-size: .9rem; }
+footer { font-size: .75rem; color: var(--muted); display: grid; gap: 4px; margin-top: 6px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--surface); font-size: .85rem; font-weight: 700; padding: 9px 16px; border-radius: 99px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.phd { display: none; }
+
+@media print {
+  #count { display: none !important; }
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; color: #000; font-size: 10.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header.band, .tools, .quiz, .star, .reveal, .judge, .toast, footer .noprint { display: none !important; }
+  .wrap { max-width: none; padding: 0; gap: 0; }
+  .phd { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #0a7fc4; padding-bottom: 6px; margin-bottom: 8px; font-size: 10px; color: #333; }
+  .phd b { font-family: var(--font-display); font-size: 15px; color: #000; }
+  .list { gap: 6px; }
+  .qa { break-inside: avoid; border: 1px solid #ccc; border-left: 4px solid var(--tc); border-radius: 8px; padding: 7px 9px; gap: 3px; background: #fff; }
+  .qa h2 { font-size: 11.5px; }
+  .ans, .ans[hidden] { display: block !important; font-size: 10.5px; }
+  .grp { font-size: 13px; margin: 8px 0 2px; break-after: avoid; }
+  .src { font-size: 9px; color: #444; }
+  .src a { color: #444; border: 0; }
+  footer { font-size: 9px; color: #444; }
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <a class="back" href="./">← Vaccin’Assist</a>
+  <h1>Questions-réponses sur la vaccination</h1>
+  <p>Les questions du terrain, avec une réponse courte et le guide officiel où la vérifier. Cherchez un mot, gardez vos favoris, ou passez en mode <span style="white-space:nowrap">«&nbsp;Testez-vous&nbsp;»</span>.</p>
+</div></header>
+
+<main class="wrap">
+  <div class="tools">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Rechercher : BCG, PCV, 28 jours, prématuré…" autocomplete="off" aria-label="Rechercher une question">
+      <button type="button" class="clear" id="q-clear" aria-label="Effacer la recherche" hidden>×</button>
+    </div>
+    <div class="themes" id="themes" role="group" aria-label="Thèmes"></div>
+    <div class="row">
+      <div class="seg" id="mode" role="group" aria-label="Mode">
+        <button type="button" data-v="lire" aria-pressed="true">Lecture</button>
+        <button type="button" data-v="test" aria-pressed="false">Testez-vous</button>
+      </div>
+      <button type="button" class="btn" id="print" title="Imprimer ou enregistrer en PDF les questions affichées">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>PDF</button>
+    </div>
+  </div>
+
+  <div class="quiz" id="quiz" hidden>
+    <div><b>Testez-vous</b><br><span class="count">Répondez dans votre tête, puis touchez «&nbsp;Voir la réponse&nbsp;».</span></div>
+    <div class="sc"><span class="k" id="sc-k">0 je savais</span><span class="r" id="sc-r">0 à revoir</span></div>
+    <div class="qbtns">
+      <button type="button" class="btn" id="shuffle">Mélanger</button>
+      <button type="button" class="btn" id="only-r">À revoir</button>
+      <button type="button" class="btn" id="restart">Recommencer</button>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+
+  <span class="count" id="count" style="padding-left:4px"></span>
+  <div class="phd" id="phd"></div>
+  <div class="list" id="list"></div>
+  <p class="empty" id="empty" hidden></p>
+
+  <footer>
+    <span>Réponses rédigées à partir des documents officiels du PNI et du PNN (Calendrier national 2025, Manuel pratique PNI 2016, recommandations de rattrapage 2023, circulaires et fiches techniques). Chaque réponse indique le document et la page : touchez le lien pour l’ouvrir.</span>
+    <span>Application non officielle, initiative personnelle indépendante de tout organisme public. En cas de doute, les guides et instructions officiels font foi.</span>
+    <span class="noprint">Favoris et résultats restent dans ce téléphone.</span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ---- Sources (chaque question renvoie à un document officiel du dossier docs/) ----
+const SRC = {
+  cnv:  { l: 'Calendrier national de vaccination 2025', f: 'docs/calendrier-national.pdf' },
+  m16:  { l: 'Manuel pratique PNI 2016', f: 'docs/manuel-pratique-pni-2016.pdf' },
+  r23:  { l: 'Vaccination de rattrapage, recommandations PNI 2023', f: 'docs/rattrapage-vaccinal-pni-2023.pdf' },
+  rtab: { l: 'Tableaux de rattrapage par âge (PNI)', f: 'docs/tableaux-rattrapage-par-age.pdf' },
+  rsit: { l: 'Rattrapage : situations en pratique (PNI)', f: 'docs/rattrapage-situations-en-pratique.pdf' },
+  rota: { l: 'Circulaire DP/19 et fiche technique ROTASIIL-Liquid®', f: 'docs/circulaire-rotasiil-liquid.pdf' },
+  hpv:  { l: 'Circulaire DP-19/2022 et fiche GARDASIL®', f: 'docs/circulaire-hpv.pdf' },
+  td:   { l: 'Vaccination antitétanique : passage du VAT au Td (PNI, 2020)', f: 'docs/vaccination-antitetanique-vat-td.pdf' },
+  cat:  { l: 'CAT en cas de bris de la chaîne de froid (PNI)', f: 'docs/cat-bris-chaine-de-froid.pdf' },
+  rang: { l: 'Rangement des vaccins dans le réfrigérateur vertical (PNI)', f: 'docs/rangement-refrigerateur-pni.pdf' },
+  sem:  { l: 'Séminaire PNI sur la chaîne de froid (2017)', f: 'docs/seminaire-chaine-de-froid-2017.pdf' },
+  pnn:  { l: 'Calendrier national de supplémentation (PNN)', f: 'docs/calendrier-supplementation.pdf' },
+  d3:   { l: 'Fiche technique PNN de la vitamine D3', f: 'docs/fiche-technique-vitamine-d3.pdf' },
+  cd3:  { l: 'Circulaire DP-19/2023 n° 20 (vitamine D3 post-partum)', f: 'docs/circulaire-vitamine-d3-post-partum.pdf' },
+  onn:  { l: 'Bonnes pratiques d’administration orale au nouveau-né', f: 'docs/administration-orale-nouveau-ne.pdf' },
+  amm:  { l: 'Fiche de notification des EIPV (AMMPS)', f: 'docs/fiche-notification-eipv-ammps.pdf' },
+};
+
+// ---- Thèmes ----
+const THEMES = [
+  { k: 'cal',  t: 'Calendrier national 2025', c: '#0a7fc4' },
+  { k: 'ratt', t: 'Rattrapage', c: '#7a4fc9' },
+  { k: 'ci',   t: 'Contre-indications', c: '#c2410c' },
+  { k: 'froid',t: 'Chaîne du froid', c: '#0e8f8a' },
+  { k: 'mapi', t: 'MAPI (EIPV)', c: '#c0263a' },
+  { k: 'td',   t: 'Td de la femme', c: '#b0367f' },
+  { k: 'supp', t: 'Vitamines et micronutriments', c: '#b7791f' },
+  { k: 'sea',  t: 'Séance et communication', c: '#4d8a1c' },
+];
+
+// ---- Questions : t = thème, q = question, a = réponse (HTML simple), s = sources [clé, page] ----
+const QA = [
+// ===================== Calendrier national 2025 =====================
+{ t:'cal', q:'Quand donner la dose d’hépatite B de la naissance (HBn), et que faire si elle n’a pas été donnée ?',
+  a:`<p>La HBn se donne <b>dans les 24 heures après la naissance</b>, dans la structure d’accouchement (vaccin monovalent).</p><p>Si elle n’a pas été donnée, administrer la dose d’HB <b>en même temps que le BCG</b> (HB1), durant les 4 premières semaines.</p>`,
+  s:[['cnv'],['m16','p. 28']] },
+{ t:'cal', q:'Quels vaccins donner durant les 4 premières semaines de vie ?',
+  a:`<p><b>BCG</b>, <b>VPO0</b> et <b>HB1</b>. Le HB1 ne se donne que si l’enfant n’a pas reçu la HBn à la naissance.</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Quels vaccins sont prévus à 8, 12 et 16 semaines ?',
+  a:`<ul><li><b>8 semaines</b> : VPO1, Penta1, Rota1.</li><li><b>12 semaines</b> : VPO2, Penta2, Rota2.</li><li><b>16 semaines</b> : VPO3, Penta3, Rota3 et VPI1.</li></ul>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Quel est le calendrier du vaccin anti-pneumococcique (PCV) ?',
+  a:`<p>Quatre doses : <b>10 semaines</b>, <b>18 semaines</b>, <b>6 mois</b> et <b>12 mois</b>.</p><p>Le calendrier place le PCV à des visites distinctes de celles du Penta.</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Combien de doses de VPI, et à quel âge ?',
+  a:`<p>Deux doses : <b>VPI1 à 16 semaines</b> et <b>VPI2 à 9 mois</b>.</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Le VPI remplace-t-il des doses de VPO ?',
+  a:`<p><b>Non.</b> Le VPI ne remplace aucune dose de VPO : il est donné <b>en plus</b> du VPO.</p><p>Il est recommandé pour la vaccination systématique, pas pour les campagnes.</p>`,
+  s:[['m16','p. 32']] },
+{ t:'cal', q:'Quels vaccins sont prévus à 9 mois ?',
+  a:`<p><b>VPI2</b> et <b>RR1</b> (rougeole-rubéole, première dose).</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Quels vaccins sont prévus à 18 mois ?',
+  a:`<p><b>VPO4</b>, <b>RR2</b> et <b>DTC1</b> (premier rappel DTC).</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Quels vaccins sont prévus à 5 ans ?',
+  a:`<p><b>VPO5</b> et <b>DTC2</b> (deuxième rappel DTC).</p>`,
+  s:[['cnv']] },
+{ t:'cal', q:'Combien de doses de VPO un enfant reçoit-il au total ?',
+  a:`<p><b>Six doses</b> : VPO0 (4 premières semaines), VPO1 à 8 semaines, VPO2 à 12 semaines, VPO3 à 16 semaines, VPO4 à 18 mois et VPO5 à 5 ans.</p><p>Dose : 2 gouttes sur la langue, sans contact entre le flacon et la langue.</p>`,
+  s:[['cnv'],['m16','p. 30']] },
+{ t:'cal', q:'Qui reçoit le vaccin HPV, à quel âge et combien de doses ?',
+  a:`<p>Les <b>filles</b>, à <b>11 ans</b>, en <b>une seule dose</b>.</p><p>0,5 ml en intramusculaire, dans le deltoïde ou la face antérolatérale de la cuisse.</p>`,
+  s:[['cnv'],['hpv']] },
+{ t:'cal', q:'Quel vaccin anti-rotavirus est utilisé, et comment le donner ?',
+  a:`<p><b>ROTASIIL-Liquid®</b> : solution buvable prête à l’emploi, flacon de 4 ml contenant 2 doses.</p><p>Trois doses à 8, 12 et 16 semaines. Chaque dose = <b>2 ml par voie orale</b>, vers l’intérieur de la joue, nourrisson en position inclinée. Voie orale uniquement, ne jamais injecter.</p>`,
+  s:[['cnv'],['rota']] },
+{ t:'cal', q:'Le Penta protège-t-il aussi contre l’hépatite B ?',
+  a:`<p><b>Oui.</b> Le Penta associe diphtérie, tétanos, coqueluche, <i>Haemophilus influenzae</i> b et hépatite B (DTC-Hib-HB).</p><p>Après la dose de naissance, les doses suivantes d’HB sont donc apportées par Penta1, Penta2 et Penta3.</p>`,
+  s:[['m16','p. 28 et 36']] },
+{ t:'cal', q:'Où injecter chaque vaccin chez le nourrisson ?',
+  a:`<ul><li><b>BCG</b> : intradermique stricte, face externe du bras gauche (jonction tiers moyen et tiers supérieur).</li><li><b>HB monovalent</b> : IM, face antéro-externe de la cuisse gauche.</li><li><b>Penta</b> : IM profonde, face antérolatérale de la cuisse droite.</li><li><b>VPI</b> : IM, partie haute de la cuisse gauche.</li><li><b>PCV</b> : IM, cuisse gauche, partie basse.</li><li><b>RR</b> : sous-cutanée, deltoïde.</li><li><b>DTC et Td</b> : IM, deltoïde gauche.</li></ul>`,
+  s:[['m16','p. 72']] },
+{ t:'cal', q:'Quelle dose de BCG injecter selon l’âge ?',
+  a:`<p><b>0,05 ml</b> chez l’enfant de moins d’un an, <b>0,1 ml</b> au-delà d’un an, en intradermique stricte.</p><p>Toujours avec le diluant spécifique au vaccin. Une fois reconstitué, utiliser dans les 6 heures.</p>`,
+  s:[['m16','p. 29']] },
+
+// ===================== Rattrapage =====================
+{ t:'ratt', q:'Faut-il recommencer une série de vaccins interrompue ?',
+  a:`<p><b>Non.</b> Une interruption ne nécessite ni de recommencer la série, ni d’ajouter des doses supplémentaires, quel que soit le temps écoulé.</p><p>On reprend la série <b>là où elle s’est arrêtée</b> et on complète selon l’âge.</p>`,
+  s:[['r23','diapos 5, 6 et 8']] },
+{ t:'ratt', q:'Un enfant arrive sans carnet ni registre. Comment le considérer ?',
+  a:`<p>Comme <b>non vacciné</b>. Il vaut mieux considérer une personne non vaccinée que la croire protégée à tort.</p><p>Si la preuve écrite d’une vaccination ne peut être établie, on lui propose la vaccination <b>sans aucun risque</b>.</p>`,
+  s:[['r23','diapos 6 et 10']] },
+{ t:'ratt', q:'Un rhume ou une petite fièvre doivent-ils retarder le rattrapage ?',
+  a:`<p><b>Non.</b> Une infection mineure ou une fièvre de faible intensité (<b>ne dépassant pas 38 °C</b>) ne doit pas retarder le rattrapage.</p>`,
+  s:[['r23','règle 3, diapo 6']] },
+{ t:'ratt', q:'Peut-on donner plusieurs vaccins de rattrapage le même jour ?',
+  a:`<p><b>Oui</b>, tous les vaccins peuvent être donnés le même jour.</p><p>Utiliser des sites différents, espacés d’au moins <b>2,5 cm</b> : de préférence le deltoïde chez le grand enfant et la face antérolatérale de la cuisse chez le nourrisson.</p>`,
+  s:[['r23','règles 4 et 5, diapo 7']] },
+{ t:'ratt', q:'Comment calculer les doses manquantes (bilan vaccinal) ?',
+  a:`<p>Pour chaque antigène :</p><ol><li>Déterminer l’âge le jour du rattrapage.</li><li>Compter les doses reçues.</li><li>Déterminer les doses que l’enfant aurait dû recevoir à son âge.</li><li><b>Doses manquantes = doses nécessaires − doses reçues.</b></li><li>Vérifier que cela ne dépasse pas le nombre de doses d’un enfant jamais vacciné.</li><li>Choisir les intervalles et les associations adaptés.</li></ol>`,
+  s:[['r23','diapos 7 et 11']] },
+{ t:'ratt', q:'Peut-on encore donner le Penta à un enfant de plus de 3 ans ?',
+  a:`<p><b>Non.</b> Après 3 ans, le rattrapage utilise le <b>DTC</b> et l’<b>HB monovalent</b> à la place du Penta.</p><p>Les doses d’HB déjà reçues avec le Penta sont toujours comptées.</p>`,
+  s:[['rtab','tableau 3 à 6 ans']] },
+{ t:'ratt', q:'Jusqu’à quel âge peut-on rattraper le vaccin anti-rotavirus ?',
+  a:`<p>La série de 3 doses doit être <b>achevée avant 24 mois</b>, avec au moins <b>4 semaines</b> entre deux doses. On ne la recommence jamais.</p><ul><li>Aucune dose reçue : 3 doses.</li><li>1 dose reçue : 2 doses de plus.</li><li>2 doses reçues : 1 dose de plus.</li></ul>`,
+  s:[['rota','fiche technique, rattrapage']] },
+{ t:'ratt', q:'Un enfant de plus de 18 mois n’a jamais reçu le RR. Que faire ?',
+  a:`<p>Donner <b>deux doses de RR à un mois d’intervalle</b> (intervalle minimum : 4 semaines).</p><p>S’il a déjà reçu une dose (VAR, RR ou RRO), donner seulement la seconde. Deux doses reçues : rien à faire.</p>`,
+  s:[['rsit','situation 1, RR'],['rtab','tableau 1 à 3 ans']] },
+{ t:'ratt', q:'Peut-on donner le RR avant 9 mois lors d’un rattrapage ?',
+  a:`<p><b>Non.</b> Le RR ne se donne pas avant 9 mois. Dans le tableau des moins de 12 mois, le RR1 n’est donné que si l’enfant a au moins 9 mois ; la seconde dose suit à 18 mois.</p>`,
+  s:[['rtab','tableau ≤ 12 mois']] },
+{ t:'ratt', q:'Combien de doses de PCV en rattrapage selon l’âge ?',
+  a:`<ul><li><b>Moins de 7 mois</b> : schéma de 4 doses.</li><li><b>7 à 11 mois</b> : 3 doses, à au moins 2 mois d’intervalle.</li><li><b>12 à 23 mois</b> : 2 doses, à au moins 2 mois d’intervalle.</li><li><b>2 à 5 ans</b> : 1 seule dose.</li></ul><p>Dans les tableaux, le PCV est donné <b>15 jours après</b> la visite du Penta.</p>`,
+  s:[['rtab']] },
+{ t:'ratt', q:'Combien de doses de VPO faut-il en rattrapage ?',
+  a:`<ul><li><b>12 mois ou moins</b> : 4 doses, dont la dose zéro.</li><li><b>Plus de 12 mois</b> : au moins 5 doses, dont la dose zéro.</li></ul><p>Intervalle minimum entre deux doses : <b>4 semaines</b>. Sans information sur les antécédents : 4 doses, et le VPI avec la première dose de VPO si l’enfant a moins de 9 ans.</p>`,
+  s:[['rsit','situation 1, VPO']] },
+{ t:'ratt', q:'Un enfant de plus de 7 ans est incomplètement vacciné contre le tétanos et la diphtérie. Que faire ?',
+  a:`<p>Il lui faut <b>5 doses au total</b> d’un vaccin contenant les composantes diphtérie-tétanos (Penta compris). Les doses manquantes se rattrapent avec le <b>Td</b>.</p><p>Intervalles minimum : 4 semaines (doses 1-2), 4 semaines (2-3), 6 mois (3-4), 1 an (4-5).</p>`,
+  s:[['rsit','situation 1, DTC/Td']] },
+{ t:'ratt', q:'Le vaccin habituel n’est pas disponible pour finir une série. Que faire ?',
+  a:`<p>Utiliser le <b>produit de remplacement disponible</b>, sans reprendre la série.</p><p>Attention : les <b>diluants</b> ne sont pas interchangeables. N’utiliser que le diluant fourni pour ce vaccin et cette présentation.</p>`,
+  s:[['r23','diapo 18']] },
+{ t:'ratt', q:'Entre 1 et 3 ans, comment rattraper l’hépatite B avec l’HB monovalent ?',
+  a:`<p>Une dose d’HB monovalent <b>au moins un mois</b> après la dose d’HB contenue dans le Penta, puis une autre <b>au moins 6 mois</b> plus tard.</p><p>Les doses d’HB reçues avec le Penta sont toujours comptées.</p>`,
+  s:[['rtab','tableau 1 à 3 ans']] },
+{ t:'ratt', q:'Comment enregistrer une dose donnée en rattrapage ?',
+  a:`<p>Inscrire la dose, sa date et la date de la prochaine visite dans le <b>carnet de santé</b>.</p><p>Le registre doit mentionner les doses données <b>au-delà de l’âge cible</b>, et les rapports doivent résumer les données de rattrapage.</p>`,
+  s:[['r23','diapo 22']] },
+{ t:'ratt', q:'Cas pratique : enfant de 3 ans, bien vacciné jusqu’à 7 mois. Quel rattrapage ?',
+  a:`<p>Doses manquantes : <b>2 RR, 1 PCV, 2 VPO, 1 DTC</b>.</p><ul><li><b>Visite 1</b> (3 ans) : rappel DTC + RR1 + VPO.</li><li><b>15 jours après</b> : PCV.</li><li><b>3 ans et 1 mois</b> : RR2.</li><li><b>7 ans</b> : rappel Td + VPO.</li></ul>`,
+  s:[['r23','diapos 24 à 26']] },
+
+// ===================== Contre-indications =====================
+{ t:'ci', q:'Quelles sont les contre-indications absolues générales ?',
+  a:`<p>Elles sont <b>rares</b> :</p><ul><li>réaction sévère après une dose antérieure du vaccin (choc anaphylactique, collapsus…) ;</li><li>pathologie neurologique évolutive (vaccin anticoquelucheux à germe entier) ;</li><li>allergie au blanc d’œuf et allergie sévère à la gélatine (RR) ;</li><li>allergie à la néomycine (VPI).</li></ul>`,
+  s:[['m16','p. 10']] },
+{ t:'ci', q:'Quelles sont les contre-indications temporaires ?',
+  a:`<ul><li>Fièvre <b>supérieure à 38 °C</b>.</li><li>Dermatoses étendues.</li><li>Traitement par corticoïdes, pour les vaccins vivants atténués.</li><li>Infection respiratoire aiguë grave, asthme grave.</li></ul>`,
+  s:[['m16','p. 10']] },
+{ t:'ci', q:'Rhume, toux, diarrhée ou fièvre à 37,8 °C : faut-il différer la vaccination ?',
+  a:`<p><b>Non, il faut vacciner.</b> Une maladie bénigne (rhume, IRA, diarrhée ou fièvre inférieure à 38 °C) ne contre-indique pas la vaccination.</p><p>Les fausses contre-indications sont une cause majeure d’<b>occasions manquées</b> et d’abandons. Seule exception : le Rota se diffère en cas de diarrhée ou de vomissements.</p>`,
+  s:[['m16','p. 35, 92 et 94']] },
+{ t:'ci', q:'Quels sont les vaccins vivants atténués du calendrier, et quand sont-ils contre-indiqués ?',
+  a:`<p><b>BCG, VPO, RR et Rota.</b></p><p>Ils sont contre-indiqués chez la <b>femme enceinte</b> et en cas de <b>déficit immunitaire sévère</b>, acquis ou congénital.</p>`,
+  s:[['m16','p. 10']] },
+{ t:'ci', q:'Comment vacciner un enfant infecté par le VIH ?',
+  a:`<p>Selon le <b>calendrier habituel</b>, à l’exception du <b>BCG</b>, qui reste contre-indiqué.</p><p>Le RR n’est contre-indiqué qu’en cas de <b>déficit immunitaire sévère</b>.</p>`,
+  s:[['m16','p. 77']] },
+{ t:'ci', q:'Comment vacciner un enfant né d’une mère infectée par le VIH ?',
+  a:`<p>Appliquer le calendrier <b>sans délai</b>, sauf le <b>BCG</b> et les <b>vaccins viraux vivants</b>.</p><p>Le BCG est décalé jusqu’au diagnostic de non-contamination, affirmé par <b>deux PCR</b>. Si l’enfant est infecté, le BCG est définitivement contre-indiqué.</p>`,
+  s:[['m16','p. 77']] },
+{ t:'ci', q:'Comment vacciner un prématuré ?',
+  a:`<p>Selon l’<b>âge chronologique</b>, pas l’âge corrigé.</p><ul><li>BCG dès la naissance si l’âge gestationnel dépasse <b>34 SA</b>.</li><li>Moins de 32 SA : première injection avant la sortie de néonatologie, sous monitoring pendant 48 heures.</li></ul>`,
+  s:[['m16','p. 77 et 78']] },
+{ t:'ci', q:'Quelles sont les contre-indications du ROTASIIL-Liquid® ?',
+  a:`<p><b>Absolues</b> : antécédent d’invagination intestinale, malformation congénitale du tube digestif, déficit immunitaire combiné sévère, hypersensibilité grave ou réaction à une dose précédente.</p><p><b>Différer</b> : fièvre aiguë sévère, gastro-entérite aiguë en cours, affection aiguë.</p>`,
+  s:[['rota','fiche technique']] },
+{ t:'ci', q:'Quelles sont les contre-indications du Penta et du DTC ?',
+  a:`<p><b>Penta</b> : hypersensibilité à un composant, enfant ayant une <b>thrombopénie</b> ou un autre trouble de la coagulation.</p><p><b>DTC</b> : encéphalopathie évolutive, convulsivante ou non ; forte réaction allergique à la dose précédente.</p>`,
+  s:[['m16','p. 36']] },
+{ t:'ci', q:'Un enfant est allergique au blanc d’œuf. Quel vaccin est concerné ?',
+  a:`<p>Le <b>RR</b> : l’allergie confirmée au blanc d’œuf le contre-indique, tout comme l’allergie sévère à la gélatine.</p>`,
+  s:[['m16','p. 10 et 34']] },
+{ t:'ci', q:'Allergie à la néomycine, streptomycine ou polymyxine B : quel vaccin éviter ?',
+  a:`<p>Le <b>VPI</b>, qui contient ces antibiotiques à l’état de traces. Il est aussi contre-indiqué après une réaction allergique à une précédente injection de VPI.</p><p>Le PCV est contre-indiqué en cas d’hypersensibilité à ses composants (néomycine…).</p>`,
+  s:[['m16','p. 31 et 33']] },
+{ t:'ci', q:'Un enfant a une allergie qui n’est pas anaphylactique. Peut-on le vacciner ?',
+  a:`<p><b>Oui.</b> Seules les réactions anaphylactiques sont de vraies contre-indications.</p><p>Un antihistaminique est recommandé le matin de la vaccination et les 2 jours suivants. Ne pas vacciner pendant une poussée de la maladie. En cas d’allergie supposée à un vaccin, préciser la réaction et adresser l’enfant au pédiatre.</p>`,
+  s:[['m16','p. 76']] },
+{ t:'ci', q:'Une femme enceinte a reçu le RR par erreur. Que dire ?',
+  a:`<p>Cela <b>ne justifie pas d’interrompre la grossesse</b>.</p><p>Les vaccins vivants restent contre-indiqués pendant la grossesse. Une femme séronégative pour la rubéole dépistée pendant sa grossesse est vaccinée avant sa sortie de la maternité.</p>`,
+  s:[['m16','p. 76']] },
+{ t:'ci', q:'Un enfant prend des corticoïdes par voie générale au long cours. Que faire ?',
+  a:`<p><b>Pas de vaccin vivant</b> (BCG, VPO, RR, Rota). Les vaccins inactivés restent recommandés : ils n’augmentent pas le risque d’effets indésirables.</p>`,
+  s:[['m16','p. 76 et 77']] },
+{ t:'ci', q:'Quelles sont les contre-indications et précautions du vaccin HPV ?',
+  a:`<ul><li>Hypersensibilité à un composant du vaccin, ou après une dose précédente : ne pas vacciner.</li><li>Fièvre aiguë <b>supérieure à 38,5 °C</b> : différer.</li><li>Observation de <b>15 minutes</b> après la vaccination, traitement disponible en cas de réaction allergique.</li></ul>`,
+  s:[['hpv','fiche technique']] },
+{ t:'ci', q:'Existe-t-il des contre-indications au vaccin HB ou au Td ?',
+  a:`<p>Le manuel ne signale <b>aucune contre-indication</b> au vaccin contre l’hépatite B ni au vaccin antitétanique.</p><p>La règle générale reste valable : pas de nouvelle dose après une réaction sévère à une dose précédente.</p>`,
+  s:[['m16','p. 10, 28 et 37']] },
+
+// ===================== Chaîne du froid =====================
+{ t:'froid', q:'À quelle température conserver les vaccins ?',
+  a:`<p>Entre <b>+2 °C et +8 °C</b>, sans interruption, de la fabrication jusqu’à l’administration. Au centre de santé, les vaccins ne doivent <b>jamais être congelés</b>.</p>`,
+  s:[['m16','p. 41, 45 et 48']] },
+{ t:'froid', q:'Combien de fois relever la température du réfrigérateur ?',
+  a:`<p><b>Deux fois par jour</b> : le matin à l’arrivée et l’après-midi avant le départ.</p><p>Noter chaque relevé sur le registre du relevé quotidien de température et de gestion des vaccins.</p>`,
+  s:[['m16','p. 48']] },
+{ t:'froid', q:'Comment ranger les vaccins dans le réfrigérateur vertical ?',
+  a:`<ul><li><b>Étage supérieur</b> : VPO, RR, BCG.</li><li><b>Étage moyen</b> : VPI, Penta, DTC, Rota, Td.</li><li><b>Étage inférieur</b> : HB, PCV et solvants.</li><li><b>Porte</b> : bouteilles d’eau colorée, jamais de vaccins.</li></ul><p>Laisser 2 à 3 cm entre les rangées, rien contre les parois.</p>`,
+  s:[['rang'],['m16','p. 49']] },
+{ t:'froid', q:'Comment lire la pastille de contrôle du vaccin (PCV) ?',
+  a:`<ul><li><b>Carré intérieur plus clair</b> que l’anneau : utiliser, si la date de péremption n’est pas dépassée.</li><li><b>Carré de même couleur</b> que l’anneau (point limite) : ne pas utiliser.</li><li><b>Carré plus foncé</b> : ne pas utiliser.</li></ul><p>Utiliser en premier les flacons dont la PCV est au stade 2. Jeter ceux aux stades 3 ou 4.</p>`,
+  s:[['m16','p. 43, 45 et 48']] },
+{ t:'froid', q:'Quand et comment faire le test d’agitation ?',
+  a:`<p>Quand un vaccin sensible au gel a pu être <b>congelé</b> (la PCV ne détecte pas le gel).</p><ol><li>Congeler à −20 °C un flacon témoin du même vaccin et du même lot, puis le laisser décongeler.</li><li>Agiter vigoureusement le témoin et un flacon suspect 10 à 15 secondes.</li><li>Comparer la vitesse du dépôt : si le suspect dépose aussi vite ou plus vite, il est endommagé.</li></ol>`,
+  s:[['sem'],['m16','annexe 10']] },
+{ t:'froid', q:'Peut-on faire le test d’agitation pour le VPI ?',
+  a:`<p><b>Non.</b> Le test n’est pas efficace pour le VPI. En cas de doute sur une congélation du VPI, le flacon doit être <b>jeté</b>.</p>`,
+  s:[['m16','p. 31 et 52']] },
+{ t:'froid', q:'Quels vaccins sont les plus sensibles à la chaleur, au gel et à la lumière ?',
+  a:`<ul><li><b>Chaleur</b> : VPO et RR sont les plus sensibles ; VAT/Td et HB les moins sensibles.</li><li><b>Congélation</b> : HB le plus sensible, puis DTC et Td, Penta et VPI.</li><li><b>Lumière</b> : Rota et VPI, puis BCG et RR.</li></ul>`,
+  s:[['m16','p. 46']] },
+{ t:'froid', q:'Que faire en cas de bris de la chaîne de froid ?',
+  a:`<ol><li>Relever la température, la date et la durée du bris, le nom, le lot et la quantité des vaccins.</li><li>Évaluer : lecture des PCV si plus de +8 °C, test d’agitation si gel suspecté.</li><li>Mettre les vaccins <b>en quarantaine</b> entre +2 et +8 °C, séparés des autres.</li><li>Informer la hiérarchie, se réapprovisionner, rédiger un rapport.</li></ol>`,
+  s:[['cat']] },
+{ t:'froid', q:'Les vaccins exposés à un bris sont-ils à jeter immédiatement ?',
+  a:`<p><b>Non.</b> Il ne faut ni les utiliser ni les détruire avant la <b>décision des responsables hiérarchiques</b>.</p><p>Un vaccin exposé à la chaleur ou au froid n’est pas forcément perdu : il faut d’abord vérifier et évaluer son état.</p>`,
+  s:[['cat'],['m16','p. 52']] },
+{ t:'froid', q:'Quels flacons entamés peut-on réutiliser lors d’une séance suivante ?',
+  a:`<p><b>VPO, VPI (5 doses), DTC, Penta, Td et HB</b>, jusqu’à <b>28 jours</b>, à condition que :</p><ul><li>la date de péremption ne soit pas dépassée ;</li><li>le flacon soit resté entre +2 et +8 °C ;</li><li>la PCV n’ait pas viré.</li></ul><p>Les ranger dans la boîte « à utiliser en priorité ».</p>`,
+  s:[['m16','p. 74 et 75']] },
+{ t:'froid', q:'Combien de temps garder un flacon entamé de BCG ou de RR ?',
+  a:`<p>Jusqu’à la <b>fin de la séance</b>, au plus tard <b>6 heures</b> après la reconstitution. Ensuite, il est détruit.</p>`,
+  s:[['m16','p. 74 et 75']] },
+{ t:'froid', q:'Combien de temps garder un flacon de ROTASIIL-Liquid® ouvert ?',
+  a:`<p>Utiliser le vaccin <b>immédiatement</b>. Sinon, il peut être gardé <b>au maximum 6 heures</b> entre +2 et +8 °C, en bouchant l’adaptateur avec une nouvelle seringue.</p><p>Le vaccin ne doit pas être congelé : tout flacon congelé est éliminé.</p>`,
+  s:[['rota','fiche technique']] },
+{ t:'froid', q:'Flacon de VPI ouvert : combien de temps le garder ?',
+  a:`<ul><li><b>Flacon de 10 doses</b> : au plus tard 6 heures après l’ouverture.</li><li><b>Flacon de 5 doses</b> : jusqu’à 28 jours, entre +2 et +8 °C.</li></ul>`,
+  s:[['m16','p. 31']] },
+{ t:'froid', q:'Quand et comment dégivrer le réfrigérateur ?',
+  a:`<p>Dès que le givre atteint <b>5 mm</b>.</p><ol><li>Transférer les vaccins dans un autre réfrigérateur ou une caisse isotherme avec accumulateurs congelés.</li><li>Débrancher, mettre un bol d’eau chaude dans le freezer. Jamais de couteau.</li><li>Essuyer, sécher, rebrancher sans toucher au thermostat.</li><li>Remettre les vaccins quand la température est stable entre +2 et +8 °C (au moins +4 °C).</li></ol>`,
+  s:[['m16','p. 49, 51 et 52']] },
+{ t:'froid', q:'Comment préparer un porte-vaccin pour une séance mobile ?',
+  a:`<ul><li>Accumulateurs <b>complètement congelés</b> au fond et sur les côtés.</li><li>Envelopper de papier les vaccins sensibles au gel (DTC, Td, Penta, VPI, PCV, Rota, HB).</li><li>Un thermomètre à côté des vaccins, couvercle bien fermé.</li></ul><p>Non ouvert, le porte-vaccin conserve les vaccins environ <b>24 heures</b>, selon la saison.</p>`,
+  s:[['m16','p. 50, 51 et 66']] },
+{ t:'froid', q:'Combien de temps faut-il pour congeler les accumulateurs de froid ?',
+  a:`<ul><li><b>1 jour</b> au freezer d’un réfrigérateur électrique.</li><li><b>1 à 2 jours</b> au freezer d’un réfrigérateur à gaz.</li><li><b>1 à 2 heures</b> au congélateur.</li></ul><p>Pas plus de 6 accumulateurs à la fois dans le freezer.</p>`,
+  s:[['m16','p. 51']] },
+{ t:'froid', q:'À quoi sert le Freeze-tag ?',
+  a:`<p>C’est un indicateur électronique emballé avec les vaccins sensibles au gel. Il passe de « bonne température » à « <b>alerte</b> » après 10 à 60 minutes sous 0 °C. Il est valable 5 ans.</p>`,
+  s:[['m16','p. 44']] },
+{ t:'froid', q:'Au retour d’une séance mobile, les accumulateurs ont fondu. Que faire des vaccins ?',
+  a:`<p>Jeter tous les vaccins, <b>sauf ceux dont la PCV montre qu’ils sont encore utilisables</b>.</p><p>Remettre ces derniers au réfrigérateur dans la boîte « à utiliser en priorité ». Puis remettre les accumulateurs au congélateur et noter la température du réfrigérateur.</p>`,
+  s:[['m16','p. 75 et 76']] },
+
+// ===================== MAPI =====================
+{ t:'mapi', q:'Qu’est-ce qu’un EIPV ?',
+  a:`<p>Un <b>événement médical</b> qui survient après une vaccination, qui n’a <b>pas forcément</b> de lien de cause à effet avec le vaccin. Ce peut être un symptôme, une maladie ou un examen anormal.</p>`,
+  s:[['m16','p. 108']] },
+{ t:'mapi', q:'Quelles sont les réactions mineures après un vaccin ?',
+  a:`<ul><li><b>Locales</b> : douleur, œdème ou rougeur au site d’injection.</li><li><b>Générales</b> : fièvre, malaise, douleurs musculaires, céphalées, perte d’appétit (environ 10 % des vaccinés).</li></ul><p>Elles surviennent 1 à 2 jours après le vaccin et disparaissent seules. Exception : avec le RR, fièvre et signes généraux entre le <b>5e et le 12e jour</b>.</p>`,
+  s:[['m16','p. 108']] },
+{ t:'mapi', q:'Quelles sont les réactions graves à connaître ?',
+  a:`<p>Convulsions, thrombopénie, épisode d’hypotonie-hyporéactivité (EHH), réaction anaphylactique, encéphalopathie.</p><p>Elles sont rarement mortelles et n’entraînent généralement pas de problème à long terme, mais peuvent être invalidantes.</p>`,
+  s:[['m16','p. 108']] },
+{ t:'mapi', q:'Malaise juste après l’injection : réaction vagale ou anaphylaxie ?',
+  a:`<ul><li><b>Vagale</b> : au moment de l’injection ou juste après ; pâleur, sueurs, froid ; bradycardie ; perte de connaissance brève avec bonne réponse.</li><li><b>Anaphylaxie</b> : 5 à 30 minutes après ; rougeur, éruption qui démange, gonflement du visage ; respiration sifflante ou stridor ; tachycardie, hypotension ; réponse très faible.</li></ul><p>Un évanouissement peut être pris à tort pour une anaphylaxie.</p>`,
+  s:[['m16','p. 110 et 111']] },
+{ t:'mapi', q:'Quelles sont les 5 catégories d’EIPV ?',
+  a:`<ol><li>Réaction liée au vaccin.</li><li>Réaction liée à un défaut de qualité du vaccin.</li><li>Réaction liée à une <b>erreur de vaccination</b> (évitable).</li><li>Réaction liée à l’<b>anxiété</b> (malaise vasovagal).</li><li>Événement par <b>coïncidence</b> (serait survenu sans le vaccin).</li></ol>`,
+  s:[['m16','p. 108 à 111']] },
+{ t:'mapi', q:'Dans quels délais notifier un EIPV ?',
+  a:`<ul><li><b>Décès</b> : dans les 24 heures.</li><li><b>EIPV grave</b> : dans les 48 heures, fiche de notification envoyée directement, par fax ou téléphone.</li><li><b>EIPV bénin</b> : dans les 30 jours, sur le rapport mensuel des EIPV.</li></ul>`,
+  s:[['m16','p. 114']] },
+{ t:'mapi', q:'Quelles réactions au site d’injection faut-il notifier ?',
+  a:`<ul><li>Rougeur et gonflement qui s’étendent jusqu’à l’articulation la plus proche.</li><li>Douleur, rougeur et gonflement qui durent plus de 3 jours.</li><li>Abcès (bactérien ou stérile).</li><li>Lymphadénite suppurée.</li></ul>`,
+  s:[['m16','p. 112']] },
+{ t:'mapi', q:'Quelle fièvre après un vaccin faut-il notifier ?',
+  a:`<ul><li>Fièvre qui persiste <b>au-delà de 24 heures</b>.</li><li>Fièvre élevée : <b>39 à 40 °C</b>.</li><li>Fièvre très élevée : <b>40,5 °C ou plus</b>.</li></ul>`,
+  s:[['m16','p. 112']] },
+{ t:'mapi', q:'Qui peut détecter et déclarer un EIPV ?',
+  a:`<p>Les professionnels de santé (médecins, infirmiers, pharmaciens), du public comme du privé, mais aussi les <b>parents</b> et les chercheurs.</p><p>Tout EIPV qui inquiète les parents ou le personnel doit être notifié.</p>`,
+  s:[['m16','p. 112']] },
+{ t:'mapi', q:'À qui envoyer la notification d’un EIPV ?',
+  a:`<ul><li><b>AMMPS</b> (Centre national des vigilances) : formulaire en ligne vigiflow-eforms.who-umc.org/ma/vaccin, ou fiche papier envoyée à vaccinovigilance@ammps.gov.ma.</li><li><b>CAPM</b> : 0 801 000 180, 24 h/24 et 7 j/7.</li></ul>`,
+  s:[['rota','fiche technique, EIPV'],['m16','p. 114'],['amm']] },
+{ t:'mapi', q:'Que doit contenir une fiche de notification ?',
+  a:`<p>Quatre groupes d’informations :</p><ol><li><b>Patient</b> : identifiant, âge ou date de naissance, sexe, antécédents.</li><li><b>Vaccin</b> : nom, date et heure, numéro de lot, péremption, dose.</li><li><b>Événement</b> : date et heure de début, description, évolution.</li><li><b>Notificateur</b> : nom, lieu, fonction, téléphone, courriel.</li></ol>`,
+  s:[['m16','p. 113'],['amm']] },
+{ t:'mapi', q:'Quels EIPV doivent faire l’objet d’une investigation ?',
+  a:`<ul><li>Les <b>grappes</b> : 2 cas ou plus du même événement liés dans le temps, le lieu ou le vaccin.</li><li>Un événement jamais décrit avec ce vaccin.</li><li>Une erreur de vaccination (abcès bactérien, septicémie, lymphadénite BCG, choc toxique).</li><li>Un événement grave inexpliqué dans les 30 jours.</li><li>Un événement qui inquiète fortement les parents ou la communauté.</li></ul>`,
+  s:[['m16','p. 114']] },
+{ t:'mapi', q:'Après le vaccin Rota, dans quel délai surveiller une invagination intestinale ?',
+  a:`<p>Habituellement dans les <b>21 jours</b>, avec un risque accru après les 7 premiers jours, surtout après la <b>première dose</b>. C’est un événement à notifier.</p>`,
+  s:[['m16','p. 113']] },
+{ t:'mapi', q:'Après le VPO, quand une paralysie flasque aiguë doit-elle être notifiée ?',
+  a:`<p>Si elle survient <b>4 à 30 jours</b> après le VPO, ou <b>4 à 75 jours</b> après un contact avec une personne vaccinée.</p>`,
+  s:[['m16','p. 112']] },
+{ t:'mapi', q:'Combien de temps observer une fille après le vaccin HPV ?',
+  a:`<p><b>15 minutes</b>, avec un traitement médical approprié disponible en cas de réaction allergique.</p>`,
+  s:[['hpv','fiche technique']] },
+{ t:'mapi', q:'Quels EIPV rares peut provoquer le BCG ?',
+  a:`<ul><li>Adénopathie avec suppuration : 2 à 6 mois après.</li><li>Ostéite due au BCG : 1 à 12 mois après.</li><li>Bécégite généralisée : 1 à 12 mois après, surtout en cas de déficit immunitaire.</li></ul>`,
+  s:[['m16','p. 29 et 109']] },
+
+// ===================== Td de la femme =====================
+{ t:'td', q:'Pourquoi le Td a-t-il remplacé le VAT ?',
+  a:`<p>Pour assurer aussi une protection durable contre la <b>diphtérie</b>, face au risque de sa réapparition. Le VAT (TT) est remplacé par le Td depuis le <b>1er janvier 2020</b>.</p>`,
+  s:[['td','diapos 24 et 25']] },
+{ t:'td', q:'Les doses de VAT reçues avant 2020 sont-elles encore valables ?',
+  a:`<p><b>Oui.</b> Toutes les doses de VAT (TT) restent valables. On ne reprend pas la série : on la <b>poursuit avec le Td</b>.</p>`,
+  s:[['td','diapo 32']] },
+{ t:'td', q:'Quel est le calendrier du Td chez la femme en âge de procréer ?',
+  a:`<ul><li><b>Td1</b> : au premier contact, ou dès que possible pendant la grossesse. Pas de protection.</li><li><b>Td2</b> : au moins 4 semaines après Td1. 3 ans.</li><li><b>Td3</b> : au moins 6 mois après Td2, ou à la grossesse suivante. 5 ans au moins.</li><li><b>Td4</b> : au moins 1 an après Td3, ou à la grossesse suivante. 10 ans au moins.</li><li><b>Td5</b> : au moins 1 an après Td4, ou à la grossesse suivante. Toute la période de procréation.</li></ul>`,
+  s:[['td','diapo 18']] },
+{ t:'td', q:'Une femme enceinte n’a jamais été vaccinée, ou son statut est inconnu. Que faire ?',
+  a:`<p>Lui donner <b>au moins 2 doses</b> de Td dès que possible, à <b>4 semaines</b> d’intervalle.</p><p>La seconde dose doit être donnée <b>au moins 2 semaines avant l’accouchement</b>.</p>`,
+  s:[['td','diapos 17 et 18']] },
+{ t:'td', q:'Une femme enceinte a déjà reçu 1 à 4 doses. Combien en donner ?',
+  a:`<p><b>Une dose avant l’accouchement.</b></p>`,
+  s:[['td','diapo 19']] },
+{ t:'td', q:'Une femme enceinte est entièrement protégée. Faut-il la vacciner ?',
+  a:`<p><b>Non.</b> La vacciner exposerait à des réactions locales accrues.</p><p>Mais il faut l’<b>enregistrer</b> comme « entièrement vaccinée par l’anatoxine tétanique » dans son carnet et dans le registre.</p>`,
+  s:[['td','diapo 16']] },
+{ t:'td', q:'Une femme sans carnet dit avoir été vaccinée. Comment la considérer ?',
+  a:`<p>Si elle n’a pas de carnet et que ses antécédents ne semblent pas fiables, son statut est considéré comme <b>inconnu</b> : on applique le calendrier complet.</p>`,
+  s:[['td','diapo 17']] },
+{ t:'td', q:'Femme enceinte vaccinée dans l’enfance selon son carnet : combien de doses de Td ?',
+  a:`<ul><li><b>3 doses</b> (primovaccination) : 2 doses de Td maintenant, à 4 semaines d’intervalle, puis 1 dose au moins un an plus tard.</li><li><b>4 doses</b> : 1 dose maintenant, puis 1 dose au moins un an plus tard.</li><li><b>5 doses</b> : 1 dose maintenant, puis plus rien.</li><li><b>6 doses</b> : aucune dose, elle est entièrement protégée.</li></ul>`,
+  s:[['td','diapo 20']] },
+{ t:'td', q:'Qu’est-ce qu’une naissance protégée contre le tétanos ?',
+  a:`<p>Une naissance qui a lieu <b>pendant la durée de protection</b> conférée par la dernière dose de vaccin antitétanique de la mère.</p><p>Les anticorps de la mère passent au fœtus et protègent le nourrisson pendant ses premiers mois.</p>`,
+  s:[['td','diapo 23']] },
+{ t:'td', q:'Le Td est-il sans danger pendant la grossesse ?',
+  a:`<p><b>Oui.</b> Les vaccins contenant les anatoxines tétanique et diphtérique sont considérés comme sûrs pendant la grossesse. Les réactions locales au site d’injection sont courantes.</p>`,
+  s:[['td','diapo 32']] },
+{ t:'td', q:'Comment administrer le Td ?',
+  a:`<p><b>0,5 ml</b> en <b>intramusculaire</b>, dans le <b>deltoïde gauche</b>.</p><p>Un flacon entamé de Td peut être réutilisé jusqu’à 28 jours, dans les conditions habituelles (péremption, +2 à +8 °C, PCV).</p>`,
+  s:[['m16','p. 72 et 74']] },
+{ t:'td', q:'Faut-il donner le Td seulement aux femmes enceintes ?',
+  a:`<p><b>Non.</b> Le donner seulement aux femmes enceintes est une cause d’occasions manquées. Il faut vacciner toutes les <b>femmes en âge de procréer</b> (15 à 49 ans).</p><p>Vacciner aussi la mère en même temps que son enfant.</p>`,
+  s:[['m16','p. 94']] },
+{ t:'td', q:'Qu’appelle-t-on tétanos néonatal ?',
+  a:`<p>Le tétanos qui touche le nouveau-né <b>entre le 3e et le 28e jour</b> après la naissance.</p><p>Le tétanos maternel touche la femme pendant la grossesse ou dans les 6 semaines qui suivent sa fin.</p>`,
+  s:[['td','diapo 22']] },
+{ t:'td', q:'Les effets secondaires du vaccin antitétanique sont-ils fréquents ?',
+  a:`<p>Douleur, rougeur et gonflement au point d’injection ; une fièvre modérée est possible pendant 24 à 48 heures.</p>`,
+  s:[['m16','p. 37']] },
+
+// ===================== Vitamines et micronutriments =====================
+{ t:'supp', q:'Quand donner la vitamine D3 à l’enfant ?',
+  a:`<p><b>100 000 UI à la naissance</b> et <b>100 000 UI à 6 mois</b>.</p><p>La vitamine D3 à 100 000 UI remplace l’ancienne vitamine D2 à 200 000 UI.</p>`,
+  s:[['d3']] },
+{ t:'supp', q:'Quand donner la vitamine A préventive à l’enfant ?',
+  a:`<ul><li><b>6 mois</b> : 100 000 UI.</li><li><b>12 mois</b> : 200 000 UI.</li><li><b>18 mois</b> : 200 000 UI.</li></ul>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Quelle vitamine D donner à la femme enceinte ?',
+  a:`<p>Vitamine D3 <b>100 000 UI en dose unique</b>, au <b>troisième trimestre</b> de la grossesse.</p>`,
+  s:[['d3']] },
+{ t:'supp', q:'Comment donner la vitamine D3 en post-partum ?',
+  a:`<p>Deux prises de <b>100 000 UI</b> : la première en post-partum précoce, la seconde en post-partum tardif.</p><p>Respecter <b>un mois d’intervalle</b> entre les deux prises.</p>`,
+  s:[['cd3'],['d3'],['pnn']] },
+{ t:'supp', q:'Quelle supplémentation en fer pour la femme enceinte ?',
+  a:`<p><b>120 mg de fer élément par semaine pendant 30 semaines</b>, avec 0,50 mg d’acide folique par dose.</p><p>Une dose = 120 mg de fer élément, soit 600 mg de sulfate ferreux heptahydraté ou 360 mg de fumarate ferreux.</p>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Quelles femmes reçoivent l’acide folique à 5 mg ?',
+  a:`<p>Les femmes <b>à risque</b> : ayant déjà eu un enfant avec une malformation du tube neural, ou cas familiaux, ou femmes épileptiques sous traitement.</p><p><b>5 mg par jour</b>, deux mois avant la conception puis pendant les premiers mois de la grossesse.</p>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Un enfant a la rougeole. Quelle vitamine A donner ?',
+  a:`<p>Une dose à <b>J1, J2 et J30</b> :</p><ul><li>6 à 11 mois : 100 000 UI par dose.</li><li>12 mois et plus : 200 000 UI par dose.</li></ul>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Dans quelles autres situations donner la vitamine A curative ?',
+  a:`<p>Chez l’enfant de moins de 5 ans : <b>malnutrition sévère</b>, <b>diarrhée persistante</b>, <b>anémie sévère</b> (avec le fer/acide folique) et <b>insuffisance pondérale</b> (si aucune capsule depuis 1 mois).</p><p>Dose unique : 100 000 UI de 6 à 11 mois, 200 000 UI à partir de 12 mois.</p>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Quel traitement par le zinc en cas de diarrhée ?',
+  a:`<ul><li>Moins de 6 mois : <b>10 mg par jour</b>.</li><li>Plus de 6 mois : <b>20 mg par jour</b>.</li></ul><p>Pendant <b>10 à 14 jours</b>, avec les SRO à basse osmolarité.</p>`,
+  s:[['pnn']] },
+{ t:'supp', q:'Comment donner un produit par la bouche à un nouveau-né ?',
+  a:`<ul><li>Bébé en position <b>semi-assise</b>, incliné à 30-45°, tête en légère flexion. Jamais complètement allongé.</li><li>Seringue orale graduée sans aiguille, plutôt qu’une cuillère.</li><li>Déposer lentement le produit sur la <b>face interne de la joue</b>, par petites quantités, en laissant avaler.</li></ul>`,
+  s:[['onn']] },
+{ t:'supp', q:'Pendant l’administration orale, quels signes doivent faire arrêter ?',
+  a:`<p>Arrêter tout de suite en cas de <b>toux</b>, de <b>cyanose</b>, d’<b>apnée</b> ou de respiration ralentie. Ne pas forcer l’enfant à avaler.</p><p>En cas de suspicion de fausse route, placer le bébé en position latérale de sécurité.</p>`,
+  s:[['onn']] },
+{ t:'supp', q:'Les vitamines A et D relèvent-elles du PNI ?',
+  a:`<p>Non, du <b>Programme national de nutrition (PNN)</b>. Elles sont données aux enfants de moins de 2 ans et aux femmes enceintes et allaitantes, souvent pendant les séances de vaccination.</p>`,
+  s:[['pnn']] },
+
+// ===================== Séance et communication =====================
+{ t:'sea', q:'Que faut-il préparer avant une séance de vaccination ?',
+  a:`<ul><li>Le lieu de vaccination.</li><li>Le matériel d’injection.</li><li>Les vaccins et le matériel de la chaîne du froid.</li><li>Les documents de travail.</li><li>Les supports éducatifs.</li><li>L’information de la population sur la date et le lieu.</li></ul>`,
+  s:[['m16','p. 65']] },
+{ t:'sea', q:'Quels documents préparer pour la séance ?',
+  a:`<p>Registres de vaccination des enfants et des femmes, carnets de santé de l’enfant et de la femme, feuille journalière des activités, fiches de croissance et supports éducatifs.</p>`,
+  s:[['m16','p. 66 et 67']] },
+{ t:'sea', q:'Que faut-il inscrire dans le carnet de l’enfant après le vaccin ?',
+  a:`<p>La <b>date</b> de la vaccination, le <b>numéro de lot</b> du vaccin et sa <b>date de péremption</b>.</p><p>Inscrire aussi la date sur le registre, pointer l’acte sur la fiche journalière, et rappeler à la mère la date du prochain rendez-vous.</p>`,
+  s:[['m16','p. 67']] },
+{ t:'sea', q:'De quoi parler pendant la séance éducative ?',
+  a:`<p>Seulement de la vaccination : les maladies cibles et leurs dangers, les avantages du vaccin, le respect du calendrier et des rappels, la conservation du carnet, les effets secondaires possibles, et les fausses rumeurs à corriger.</p><p>En 3 temps : discussion de groupe avant, entretien individuel pendant, conseils à la sortie.</p>`,
+  s:[['m16','p. 67']] },
+{ t:'sea', q:'Qu’est-ce qu’une occasion manquée de vaccination ?',
+  a:`<p>Un enfant ou une femme qui vient au centre de santé et <b>repart sans les doses</b> qu’il pouvait recevoir.</p><p>Exemple : une mère vient pour la diarrhée de son enfant. Il faut contrôler l’état vaccinal de la mère et de l’enfant, et les vacciner si besoin.</p>`,
+  s:[['m16','p. 93']] },
+{ t:'sea', q:'Comment éviter les occasions manquées ?',
+  a:`<ul><li>Contrôler l’état vaccinal à <b>chaque contact</b>, quel que soit le motif.</li><li>Vacciner tout de suite, ne pas renvoyer à plus tard.</li><li>Ne pas appliquer de fausses contre-indications.</li><li>Donner toutes les doses dues dans la même séance.</li><li>Vacciner la mère en même temps que son enfant.</li></ul>`,
+  s:[['m16','p. 94']] },
+{ t:'sea', q:'Quelles sont les causes fréquentes d’abandon ?',
+  a:`<ul><li>Ne pas expliquer à la mère pourquoi et quand revenir.</li><li>Les fausses contre-indications et les fausses rumeurs.</li><li>Les problèmes du centre : locaux exigus, attente trop longue, mauvais accueil, ruptures de vaccins ou manque de personnel.</li></ul>`,
+  s:[['m16','p. 92']] },
+{ t:'sea', q:'Comment parler à un parent qui hésite à vacciner ?',
+  a:`<ul><li><b>Écouter</b>, sans jugement et sans confrontation : la plupart ne sont pas contre, ils veulent des réponses claires.</li><li>Comparer franchement les risques du vaccin à ceux de la maladie.</li><li>Éviter le jargon et les sigles.</li><li>Parler en gains positifs : « le vaccin est sûr à 99 % » plutôt que « 1 % d’effets secondaires ».</li></ul>`,
+  s:[['m16','p. 118 et 119']] },
+{ t:'sea', q:'Que vérifier sur un flacon avant de l’utiliser ?',
+  a:`<ul><li>L’<b>étiquette</b> : le bon vaccin.</li><li>La <b>date de péremption</b> du vaccin et du diluant.</li><li>L’<b>état du flacon</b> : pas de particules, de dommage ni de contamination.</li><li>La <b>PCV</b>.</li></ul>`,
+  s:[['m16','p. 68']] },
+{ t:'sea', q:'Peut-on préremplir les seringues avant la séance ?',
+  a:`<p><b>Non</b>, c’est fortement découragé : stabilité incertaine, risque de contamination, d’erreurs et de gaspillage. Préparer chaque dose juste avant de l’administrer.</p>`,
+  s:[['m16','p. 68 et 74']] },
+{ t:'sea', q:'L’enfant doit recevoir le VPO et le Rota : lequel en premier ?',
+  a:`<p>Le <b>VPO en premier</b>, pour éviter qu’il soit rejeté à cause de l’agitation et des pleurs.</p>`,
+  s:[['m16','p. 69']] },
+{ t:'sea', q:'L’enfant recrache le VPO ou régurgite le Rota. Faut-il redonner une dose ?',
+  a:`<ul><li><b>VPO</b> : s’il crache, redonner une dose (2 gouttes).</li><li><b>Rota</b> : s’il régurgite ou recrache la majeure partie, une dose de remplacement peut être donnée à la même visite, selon l’évaluation clinique.</li></ul>`,
+  s:[['m16','p. 69'],['rota','fiche technique']] },
+{ t:'sea', q:'Faut-il désinfecter la peau avant l’injection ?',
+  a:`<p>Non si la peau est propre : il est inutile de désinfecter une peau propre. Si elle a l’air sale, la <b>laver à l’eau</b>.</p>`,
+  s:[['m16','p. 73']] },
+{ t:'sea', q:'Quels gestes respecter avec une seringue autobloquante ?',
+  a:`<ul><li>Ne pas toucher l’aiguille ; le piston ne fait qu’un aller-retour.</li><li><b>Ne pas aspirer.</b></li><li>Retirer l’aiguille vite et en douceur.</li><li>Le parent appuie quelques secondes avec un tampon propre, <b>sans frotter</b>.</li><li>Jeter aussitôt dans la boîte de sécurité.</li></ul>`,
+  s:[['m16','p. 73']] },
+{ t:'sea', q:'Que faire à la clôture de la séance ?',
+  a:`<ul><li>Compter les doses de chaque vaccin sur la <b>feuille journalière</b> (elle sert au rapport mensuel).</li><li>Ranger les flacons réutilisables dans la boîte « à utiliser en priorité ».</li><li>Éliminer seringues, aiguilles, flacons et déchets en toute sécurité.</li></ul>`,
+  s:[['m16','p. 75']] },
+];
+
+// ---- Application : recherche, thèmes, favoris, mode « Testez-vous », impression PDF ----
+// Identifiant stable de chaque question : « thème-n° dans le thème » (ajouter les nouvelles questions à la fin de leur thème).
+const $ = s => document.querySelector(s);
+const TH = Object.fromEntries(THEMES.map(t => [t.k, t]));
+{ const n = {}; QA.forEach(x => { n[x.t] = (n[x.t] || 0) + 1; x.id = x.t + '-' + n[x.t]; x.n = n[x.t]; }); }
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const strip = h => h.replace(/<[^>]+>/g, ' ');
+QA.forEach(x => { x.hay = norm(x.q + ' ' + strip(x.a) + ' ' + x.s.map(([k, p]) => SRC[k].l + ' ' + (p || '')).join(' ') + ' ' + TH[x.t].t); });
+
+const KEY_FAV = 'va-qr-fav', KEY_QUIZ = 'va-qr-quiz';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let favs = new Set(load(KEY_FAV, []));
+let quiz = Object.assign({ k: [], r: [], seen: [], order: null, onlyR: false }, load(KEY_QUIZ, {}));
+const S = { theme: 'all', q: '', mode: 'lire' };
+
+// Thèmes
+function renderThemes() {
+  const n = t => QA.filter(x => x.t === t).length;
+  const chips = [{ k: 'all', t: 'Tout', c: 'var(--muted)', n: QA.length }]
+    .concat(THEMES.map(t => ({ ...t, n: n(t.k) })))
+    .concat([{ k: 'fav', t: '★ Favoris', n: favs.size }]);
+  $('#themes').innerHTML = chips.map(c => `<button type="button" data-k="${c.k}" aria-pressed="${S.theme === c.k}">${c.c ? `<span class="dot" style="background:${c.c}"></span>` : ''}${c.t} <span style="opacity:.6">${c.n}</span></button>`).join('');
+}
+$('#themes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  S.theme = b.dataset.k; renderThemes(); render();  });
+
+// Filtre
+function visible() {
+  const words = norm(S.q).split(/\s+/).filter(Boolean);
+  let list = QA.filter(x => (S.theme === 'all' || (S.theme === 'fav' ? favs.has(x.id) : x.t === S.theme)) && words.every(w => x.hay.includes(w)));
+  if (S.mode === 'test') {
+    if (quiz.onlyR) list = list.filter(x => quiz.r.includes(x.id));
+    if (quiz.order) { const pos = Object.fromEntries(quiz.order.map((id, i) => [id, i])); list = list.slice().sort((a, b) => (pos[a.id] ?? 1e9) - (pos[b.id] ?? 1e9)); }
+  }
+  return list;
+}
+
+const STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"/></svg>';
+const srcHtml = x => '<span>Source :</span>' + x.s.map(([k, p]) => `<a href="${SRC[k].f}" target="_blank" rel="noopener">${SRC[k].l}${p ? ', ' + p : ''}</a>`).join('<span>·</span>');
+
+function card(x) {
+  const t = TH[x.t], test = S.mode === 'test', shown = !test || quiz.seen.includes(x.id);
+  const judged = quiz.k.includes(x.id) ? 'k' : quiz.r.includes(x.id) ? 'r' : '';
+  return `<article class="qa" id="${x.id}" style="--tc:${t.c}">
+    <div class="top"><span class="tag">${t.t}<span class="n">${x.n}</span></span>
+      <button type="button" class="star" data-fav="${x.id}" aria-pressed="${favs.has(x.id)}" aria-label="${favs.has(x.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${STAR}</button></div>
+    <h2>${x.q}</h2>
+    ${test && !shown ? `<button type="button" class="reveal" data-reveal="${x.id}">Voir la réponse</button>` : ''}
+    <div class="ans"${shown ? '' : ' hidden'}>${x.a}</div>
+    ${test && shown ? `<div class="judge"><button type="button" class="k" data-judge="k" data-id="${x.id}" aria-pressed="${judged === 'k'}">✓ Je savais</button><button type="button" class="r" data-judge="r" data-id="${x.id}" aria-pressed="${judged === 'r'}">↻ À revoir</button></div>` : ''}
+    <div class="src">${srcHtml(x)}</div>
+  </article>`;
+}
+
+// Surligne les mots cherchés (sans tenir compte des accents)
+const ACC = { a: '[aàâä]', c: '[cç]', e: '[eéèêë]', i: '[iîï]', o: '[oôö]', u: '[uùûü]' };
+function highlight(root) {
+  const words = norm(S.q).split(/\s+/).filter(w => w.length > 1);
+  if (!words.length) return;
+  const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[aceiou]/g, ch => ACC[ch])).join('|') + ')', 'gi');
+  root.querySelectorAll('h2, .ans').forEach(el => {
+    const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (tw.nextNode()) nodes.push(tw.currentNode);
+    nodes.forEach(n => { if (!re.test(n.nodeValue)) return; re.lastIndex = 0;
+      const span = document.createElement('span'); span.innerHTML = n.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]).replace(re, '<mark>$1</mark>');
+      n.replaceWith(...span.childNodes); });
+  });
+}
+
+function render() {
+  const list = visible();
+  // En lecture, « Tout » sans recherche : un titre par thème, comme les chapitres d'un livre
+  const chapters = S.theme === 'all' && !S.q && S.mode === 'lire';
+  let last = '';
+  $('#list').innerHTML = list.map(x => { const h = chapters && x.t !== last ? `<h3 class="grp" style="--tc:${TH[x.t].c}">${TH[x.t].t}</h3>` : ''; last = x.t; return h + card(x); }).join('');
+  highlight($('#list'));
+  const pl = list.length > 1 ? 's' : '';
+  $('#count').textContent = list.length + ' question' + pl + (S.q ? ' trouvée' + pl : '');
+  const empty = $('#empty');
+  empty.hidden = list.length > 0;
+  if (!list.length) empty.textContent = S.theme === 'fav' && !favs.size ? 'Aucun favori pour l’instant. Touchez l’étoile d’une question pour la garder ici.'
+    : S.mode === 'test' && quiz.onlyR ? 'Aucune question « à revoir » ici.' : 'Aucune question ne correspond à cette recherche.';
+  $('#quiz').hidden = S.mode !== 'test';
+  if (S.mode === 'test') {
+    const ids = new Set(visible().map(x => x.id));
+    const k = quiz.k.filter(id => ids.has(id)).length, r = quiz.r.filter(id => ids.has(id)).length;
+    $('#sc-k').textContent = k + ' je savais'; $('#sc-r').textContent = r + ' à revoir';
+    $('#bar').style.width = (ids.size ? Math.round((k + r) * 100 / ids.size) : 0) + '%';
+    $('#only-r').setAttribute('aria-pressed', String(quiz.onlyR));
+    $('#only-r').style.background = quiz.onlyR ? 'var(--warn-bg)' : '';
+  }
+}
+
+$('#list').addEventListener('click', e => {
+  const f = e.target.closest('[data-fav]');
+  if (f) { const id = f.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store(KEY_FAV, [...favs]);
+    toast(favs.has(id) ? 'Ajoutée aux favoris' : 'Retirée des favoris');
+    if (S.theme === 'fav') render(); else { f.setAttribute('aria-pressed', String(favs.has(id))); }
+    renderThemes(); return; }
+  const rv = e.target.closest('[data-reveal]');
+  if (rv) { quiz.seen.push(rv.dataset.reveal); store(KEY_QUIZ, quiz); rerender(rv.dataset.reveal); return; }
+  const j = e.target.closest('[data-judge]');
+  if (j) { const id = j.dataset.id, v = j.dataset.judge;
+    quiz.k = quiz.k.filter(x => x !== id); quiz.r = quiz.r.filter(x => x !== id);
+    quiz[v].push(id); store(KEY_QUIZ, quiz); rerender(id); return; }
+});
+function rerender() { const y = window.scrollY; render(); window.scrollTo({ top: y }); }
+
+// Recherche
+let tq;
+$('#q').addEventListener('input', e => { $('#q-clear').hidden = !e.target.value; clearTimeout(tq); tq = setTimeout(() => { S.q = e.target.value.trim(); render(); }, 120); });
+$('#q-clear').addEventListener('click', () => { $('#q').value = ''; $('#q-clear').hidden = true; S.q = ''; render(); $('#q').focus(); });
+
+// Mode
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  S.mode = b.dataset.v; $('#mode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); });
+$('#shuffle').addEventListener('click', () => { const ids = QA.map(x => x.id);
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  quiz.order = ids; store(KEY_QUIZ, quiz); render(); toast('Questions mélangées'); });
+$('#only-r').addEventListener('click', () => { quiz.onlyR = !quiz.onlyR; store(KEY_QUIZ, quiz); render(); });
+$('#restart').addEventListener('click', () => { quiz = { k: [], r: [], seen: [], order: null, onlyR: false }; store(KEY_QUIZ, quiz); render(); toast('Test remis à zéro'); });
+
+// Impression / PDF : les questions affichées, avec leurs réponses
+function fillHead() {
+  const what = S.theme === 'all' ? 'Tous les thèmes' : S.theme === 'fav' ? 'Mes favoris' : TH[S.theme].t;
+  $('#phd').innerHTML = `<b>Vaccin’Assist · Questions-réponses</b><span>${what}${S.q ? ' · recherche « ' + S.q.replace(/[&<>]/g, '') + ' »' : ''} · ${visible().length} questions · ${new Date().toLocaleDateString('fr-FR')}</span>`;
+}
+window.addEventListener('beforeprint', fillHead);
+$('#print').addEventListener('click', () => { fillHead(); try { window.print(); } catch (e) { toast('Impression non disponible sur cet appareil'); } });
+
+let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
+
+// Lien direct vers une question (#cal-3)
+renderThemes(); render();
+if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 50); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
