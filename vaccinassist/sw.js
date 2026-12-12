@@ -1,5 +1,5 @@
 // Vaccin'Assist : fonctionnement hors ligne. Changer VERSION à chaque mise à jour du site.
-const VERSION = 'va-app-25';
+const VERSION = 'va-app-24';
 const CORE = [
   './', 'index.html', 'suivi-couverture.html', 'manifest.webmanifest',
   'fonts/Alexandria-arabic.woff2',
@@ -22,7 +22,6 @@ const CORE = [
   'img/campagne-depistage.jpg',
   'img/campagne-suivi-couverture.jpg',
   'img/fiche-rattrapage.jpg',
-  'img/campagne-promo-assist-apps.jpg',
   'video/apercu-fr.jpg',
   'video/apercu-ar.jpg',
 ];
