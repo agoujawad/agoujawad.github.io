@@ -70,6 +70,20 @@ window.ARCHIVE = {
    "d": "HPV, ROTASIIL-Liquid®, vaccination de la femme (Td).",
    "color": "red",
    "parent": "pni"
+  },
+  {
+   "id": "pf",
+   "name": "PF : planification familiale",
+   "d": "Programme National de Planification Familiale : guides nationaux et outils pour le conseil et le choix des méthodes contraceptives.",
+   "color": "pink",
+   "parent": null
+  },
+  {
+   "id": "pf-guides",
+   "name": "Guides nationaux de PF",
+   "d": "Guides du Ministère de la Santé : critères de recevabilité médicale et outil d’aide à la décision.",
+   "color": "pink",
+   "parent": "pf"
   }
  ],
  "files": [
@@ -371,6 +385,30 @@ window.ARCHIVE = {
    "size": 1010267,
    "url": "../vaccinassist/docs/vaccination-antitetanique-vat-td.pdf",
    "ours": false
+  },
+  {
+   "id": "guide-pf-criteres-recevabilite-2019",
+   "folder": "pf-guides",
+   "t": "Guide national de PF 2019 : critères de recevabilité",
+   "d": "Critères de recevabilité médicale et sélection de recommandations pratiques pour l’adoption et l’utilisation continue des méthodes contraceptives. Adaptation des documents OMS (MEC 2015 et SPR).",
+   "lang": "Français",
+   "pages": 70,
+   "size": 14048377,
+   "url": "fichiers/pf/guide-pf-criteres-recevabilite-2019.pdf",
+   "ours": false,
+   "date": "2026-12-12"
+  },
+  {
+   "id": "outil-aide-decision-pf-2011",
+   "folder": "pf-guides",
+   "t": "Outil d’aide à la décision en PF (2011)",
+   "d": "Outil à l’usage des prestataires de la planification familiale : counseling, choix de la méthode, prise en charge des effets secondaires. Adaptation d’un outil de l’OMS.",
+   "lang": "Français",
+   "pages": 56,
+   "size": 11223752,
+   "url": "fichiers/pf/outil-aide-decision-pf-2011.pdf",
+   "ours": false,
+   "date": "2026-12-12"
   }
  ]
 };

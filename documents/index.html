@@ -268,7 +268,7 @@ footer p { margin: 0 auto 4px; max-width: 40rem; }
     return '<div class="files">' + L.map(f => `<button class="file" type="button" data-f="${f.id}">${thumb(f)}<span class="fi"><span class="name"><svg><use href="#i-pdf"/></svg><b>${esc(f.t)}</b></span><small>${pg(f.pages)} · ${mo(f.size)}</small>${tag(f)}</span></button>`).join('') + '</div>';
   }
 
-  const folderCards = L => '<div class="folders">' + L.map(d => `<button class="folder" type="button" data-go="${d.id}" style="--c:${col(d.id)}"><svg><use href="#i-folder"/></svg><span><b>${esc(d.name)}</b><small>${kids(d.id).length ? kids(d.id).length + ' dossiers · ' : ''}${ndoc(count(d.id))}</small></span></button>`).join('') + '</div>';
+  const folderCards = L => '<div class="folders">' + L.map(d => `<button class="folder" type="button" data-go="${d.id}" style="--c:${col(d.id)}"><svg><use href="#i-folder"/></svg><span><b>${esc(d.name)}</b><small>${kids(d.id).length ? kids(d.id).length + (kids(d.id).length > 1 ? ' dossiers' : ' dossier') + ' · ' : ''}${ndoc(count(d.id))}</small></span></button>`).join('') + '</div>';
 
   function render() {
     side();
