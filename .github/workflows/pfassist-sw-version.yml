@@ -1,0 +1,31 @@
+# PF'Assist : à chaque modification de /pfassist/, met à jour le nom du cache
+# du service worker (empreinte des fichiers) pour que tous les utilisateurs
+# reçoivent la nouvelle version. N'affecte pas Vaccin'Assist.
+name: PF'Assist - version du cache
+on:
+  push:
+    branches: [main]
+    paths: ['pfassist/**']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calculer l'empreinte et mettre à jour sw.js
+        run: |
+          cd pfassist
+          H=$(find . -type f ! -name sw.js -print0 | sort -z | xargs -0 sha1sum | sha1sum | cut -c1-10)
+          sed -i -E "s/pfassist-([0-9.]+)-[0-9a-f]+/pfassist-\1-$H/" sw.js
+          cd ..
+          if git diff --quiet; then echo "Cache déjà à jour"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "PF'Assist : nouvelle version du cache ($H)"
+          git push
+          # Un push fait par le bot ne relance pas GitHub Pages : on demande la publication.
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
