@@ -107,6 +107,7 @@ function factHTML() {
   var f = FACTS[factIdx];
   return "<p><b>" + f[0] + "</b> : " + f[1] + '</p><div class="nh-bars">' + FACTS.map(function (x, i) { return '<i class="' + (i === factIdx ? "on" : "") + '"></i>'; }).join("") + "</div>";
 }
+var SITE_ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGQyNDM4Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMxMDQwNWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjZmNzgiLz48L2xpbmVhckdyYWRpZW50Pgo8cmFkaWFsR3JhZGllbnQgaWQ9InIiIGN4PSIxIiBjeT0iMCIgcj0iLjkiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE0YTNhOCIgc3RvcC1vcGFjaXR5PSIuNTUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNGEzYTgiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZmZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2UzZjdmNSIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI3IpIi8+PHBhdGggZD0iTTEzNiA0MDQgMjU2IDEwOCAzNzYgNDA0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05NiAzMDBoOTZsMjgtNTIgMzYgOTYgMzItNzAgMTggMjZoMTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1ZmQ2Y2YiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==';
 R.home = function () {
   var h = '<header class="nh" aria-label="PF\'Assist"><div class="nh-grain"></div>' +
     '<div class="nh-top"><span class="nh-logo">' + HOME_MARK + '<span class="nh-lt"><b>PF<span class="ap">’</span><span>Assist</span></b><small>Version ' + APP_VERSION + "</small></span></span>" +
@@ -125,6 +126,7 @@ R.home = function () {
   h += '<div class="nh-h2"><h2>Méthodes</h2><a href="#methods">Tout voir</a></div><div class="nh-car" id="mcar">' + METHODS.map(function (m) {
     return '<a class="nh-mc" href="#m/' + m.id + '" style="--h:' + MMETA[m.id].h + '"><span class="tag">' + esc(m.tag) + "</span><b>" + esc(shortName(m)) + "</b><small>" + effTxt(m) + " · " + MMETA[m.id].dur + "</small></a>";
   }).join("") + '</div><div class="nh-dots" id="mdots">' + METHODS.map(function (m, i) { return '<i class="' + (i ? "" : "on") + '"></i>'; }).join("") + "</div>";
+  h += '<a class="site-link" href="https://assist-apps.ma/" target="_blank" rel="noopener"><img class="sl-i" src="' + SITE_ICON + '" alt=""><b>Nouveautés, documents et autres applications sur <span style="white-space:nowrap">assist-apps.ma</span></b><span class="sl-go">Visiter</span></a>';
   h += '<a class="credit" href="#about">Conçu et développé par ' + JD_WM + "</a>";
   return h;
 };

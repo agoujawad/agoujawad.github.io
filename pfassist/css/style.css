@@ -534,3 +534,11 @@ input[type=text]:focus,textarea:focus{border-color:var(--accent)}
 /* Avec le bouton « Commencer », le bas de la page de démarrage garde toujours sa place (petits écrans, barre du navigateur). */
 #splash.has-go .sp-pan{height:max(46%,min(64%,calc(100% - 300px)))}
 #splash.has-go .sp-foot{padding-top:18px}
+
+/* Lien vers le site assist-apps.ma (carte de Vaccin'Assist, aux couleurs de PF'Assist) */
+.site-link{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:12px;margin:22px 0 6px;padding:12px 14px;border-radius:20px;text-decoration:none;color:#3A1530;background:linear-gradient(135deg,#FFF1EB,#FBE4EE);border:1px solid #F3CBDA}
+.site-link .sl-i{width:38px;height:38px;border-radius:11px;box-shadow:0 4px 10px -4px rgba(43,20,70,.45)}
+.site-link b{font-size:14px;font-weight:600;line-height:1.35}
+.site-link .sl-go{font-size:13px;font-weight:700;padding:8px 15px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#FF8A65,#C2456A);white-space:nowrap}
+:root[data-theme="dark"] .site-link{color:#F6E3EC;background:linear-gradient(135deg,rgba(255,138,101,.12),rgba(194,69,106,.16));border-color:rgba(194,69,106,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .site-link{color:#F6E3EC;background:linear-gradient(135deg,rgba(255,138,101,.12),rgba(194,69,106,.16));border-color:rgba(194,69,106,.35)}}
