@@ -116,28 +116,21 @@ nav a:hover { background: var(--sky); }
 .wacard small { display: block; font-size: .82rem; font-weight: 300; line-height: 1.4; }
 .wacard .wgo { padding: 9px 14px; border-radius: 999px; background: #25d366; color: #0b3d22; font-weight: 600; font-size: .82rem; white-space: nowrap; }
 @media (max-width: 480px) { .wacard { grid-template-columns: auto minmax(0, 1fr); } .wacard .wgo { grid-column: 1 / -1; text-align: center; } }
-/* Vidéo de présentation */
-.promo { padding-block: 10px 46px; }
-.promocard { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 34px; align-items: center; padding: 28px 30px; border-radius: 28px; background: linear-gradient(150deg, #0b2236, #0d3a4a 60%, #0f5a63); color: #cfe6ee; overflow: hidden; position: relative; }
-.promocard::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(#14a3a8, transparent 70%); opacity: .45; }
-.promocard > * { position: relative; }
-.promocard .tag { display: inline-block; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #ffd34d; }
-.promocard h2 { margin: 6px 0 0; color: #fff; font-weight: 600; font-size: clamp(1.4rem, 5.4vw, 2rem); line-height: 1.2; }
-.promocard h2 em { font-style: normal; color: #5fd8d0; }
-.promocard p { margin: 10px 0 0; font-size: .92rem; font-weight: 300; line-height: 1.6; }
-.promocard .ar { font: 500 .95rem/1.7 var(--arabic); color: #9fe3da; }
-.promocard ul { margin: 14px 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-.promocard li { font-size: .78rem; font-weight: 600; color: #fff; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .18); padding: 5px 12px; border-radius: 999px; }
-.promocard .go { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: #ffd34d; color: #2b2000; font-weight: 600; font-size: .88rem; border: 0; cursor: pointer; font-family: inherit; }
-.vphone { position: relative; width: 250px; margin: 0 auto; padding: 9px; border-radius: 38px; background: #0a0e13; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .7), 0 0 0 2px rgb(255 255 255 / .12); }
-.vphone video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 30px; background: #0b2236; object-fit: cover; }
-.vplay { position: absolute; inset: 9px; border-radius: 30px; border: 0; background: linear-gradient(180deg, transparent 55%, rgb(6 20 32 / .75)); display: grid; place-items: end center; padding-bottom: 52px; cursor: pointer; }
-.vplay span { width: 74px; height: 74px; border-radius: 50%; background: #ffd34d; display: grid; place-items: center; box-shadow: 0 10px 30px rgb(0 0 0 / .4); animation: vp 1.8s ease-in-out infinite; }
-.vplay span::after { content: ""; margin-left: 6px; border-left: 24px solid #0b2236; border-top: 15px solid transparent; border-bottom: 15px solid transparent; }
-.vplay small { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 600; font-size: .78rem; text-shadow: 0 2px 6px rgb(0 0 0 / .6); }
-@keyframes vp { 50% { transform: scale(1.08); } }
-.vphone.on .vplay { display: none; }
-@media (max-width: 640px) { .promocard { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; gap: 22px; } .promocard .go { display: none; } }
+/* Vidéo de présentation : bandeau compact + fenêtre */
+.promo { padding-block: 26px 0; }
+.vbar { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; border-radius: 20px; border: 0; cursor: pointer; text-align: left; font-family: inherit; color: #cfe6ee; background: linear-gradient(120deg, #0b2236, #0f5a63); box-shadow: 0 14px 28px -22px rgb(19 48 74 / .7); transition: transform .25s ease; }
+.vbar:hover { transform: translateY(-2px); }
+.vbar .th { position: relative; width: 46px; height: 64px; border-radius: 10px; overflow: hidden; background: #0b2236 url(video/promo-assist-apps.jpg) center / cover; }
+.vbar .th::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border-left: 14px solid #ffd34d; border-top: 9px solid transparent; border-bottom: 9px solid transparent; transform: translateX(2px); filter: drop-shadow(0 2px 4px rgb(0 0 0 / .6)); }
+.vbar b { display: block; color: #fff; font-size: .98rem; font-weight: 600; }
+.vbar small { display: block; font-size: .8rem; font-weight: 300; line-height: 1.4; }
+.vbar .vgo { padding: 8px 14px; border-radius: 999px; background: #ffd34d; color: #2b2000; font-weight: 600; font-size: .8rem; white-space: nowrap; }
+@media (max-width: 560px) { .vbar .var { display: none; } }
+@media (max-width: 420px) { .vbar .vgo { display: none; } }
+.vmodal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; background: rgb(4 14 24 / .82); padding: 20px; }
+.vmodal.on { display: grid; }
+.vmodal video { max-height: 86vh; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .6); }
+.vmodal button { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .15); color: #fff; font-size: 1.5rem; cursor: pointer; }
 .arch { padding-block: 0 40px; }
 .archcard { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: center; padding: 22px; border-radius: 26px; text-decoration: none; color: inherit; background: linear-gradient(135deg, #e7f6f6, #e3f1fa); border: 1px solid var(--line); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
 .archcard:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -24px rgb(19 48 74 / .45); }
@@ -306,21 +299,13 @@ footer .motto { margin-bottom: 8px; font-size: .8rem; font-weight: 600; letter-s
 </section>
 
 <section class="in promo" id="video">
-  <div class="promocard rv">
-    <div>
-      <span class="tag">Nouveau · Vidéo</span>
-      <h2>Assist Apps <em>en 50 secondes</em></h2>
-      <p>Infirmier, sage-femme ou médecin ? Découvrez en une courte vidéo tout ce que le site vous propose.</p>
-      <p class="ar" dir="rtl" lang="ar">تعرّفوا على موقع Assist Apps في أقل من دقيقة</p>
-      <ul><li>Vaccin’Assist</li><li>PF’Assist</li><li>Documents PNI</li><li>Bientôt : nouvelle application</li></ul>
-      <button class="go" type="button" data-play>Regarder la vidéo ▸</button>
-    </div>
-    <div class="vphone" id="vphone">
-      <video id="promo-video" src="video/promo-assist-apps.mp4" poster="video/promo-assist-apps.jpg" preload="none" playsinline></video>
-      <button class="vplay" type="button" data-play aria-label="Lire la vidéo de présentation"><span></span><small>Vidéo · 53 s · avec le son</small></button>
-    </div>
-  </div>
+  <button class="vbar rv" type="button" data-play aria-label="Voir la vidéo de présentation">
+    <span class="th" aria-hidden="true"></span>
+    <span><b>Assist Apps en 50 secondes</b><small>Découvrez le site en vidéo<span class="var"> · <span dir="rtl" lang="ar">تعرّفوا على الموقع في أقل من دقيقة</span></span></small></span>
+    <span class="vgo">▶ Voir la vidéo</span>
+  </button>
 </section>
+<div class="vmodal" id="vmodal" role="dialog" aria-label="Vidéo de présentation"><button type="button" aria-label="Fermer">×</button><video id="promo-video" src="video/promo-assist-apps.mp4" poster="video/promo-assist-apps.jpg" preload="none" playsinline controls></video></div>
 
 <section class="in apps" id="apps">
   <h2 class="sec-t rv">Les applications</h2>
@@ -421,10 +406,12 @@ footer .motto { margin-bottom: 8px; font-size: .8rem; font-weight: 600; letter-s
 </script>
 <script data-goatcounter="https://assistapps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
-document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => {
-  const v = document.getElementById('promo-video'), ph = document.getElementById('vphone');
-  ph.classList.add('on'); v.controls = true; ph.scrollIntoView({ behavior: 'smooth', block: 'center' }); v.play().catch(() => {});
-}));
+(() => { const m = document.getElementById('vmodal'), v = document.getElementById('promo-video');
+  const close = () => { v.pause(); m.classList.remove('on'); };
+  document.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => { m.classList.add('on'); v.play().catch(() => {}); }));
+  m.addEventListener('click', e => { if (e.target !== v) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.classList.contains('on')) close(); });
+})();
 </script>
 </body>
 </html>
