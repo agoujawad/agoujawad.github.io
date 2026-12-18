@@ -1241,7 +1241,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
       <div class="fridge">
         <div class="frz"><span class="zl">Compartiment de congélation</span><span class="zt">Accumulateurs de froid. Jamais les solvants : les flacons casseraient.</span></div>
         <div><span class="zl">Étage supérieur · plus sensibles à la chaleur</span><div class="chips" id="fr-top"></div></div>
-        <div><span class="zl">Étage moyen</span><div class="chips" id="fr-mid"></div></div>
+        <div><span class="zl">Étage moyen</span><div class="chips" id="fr-mid"></div><span class="zt" style="color:var(--muted);font-size:.76rem">Td : la fiche PNI écrit « VAT », ancien nom du vaccin, remplacé officiellement par le Td.<br>* HPV : absent de la fiche PNI de rangement. Sa place à l’étage moyen est une déduction de Vaccin’Assist, non une consigne officielle. Elle s’appuie sur la fiche technique PNI du vaccin HPV (annexe de la circulaire DP-19/2022 du 6 octobre 2022) : « conserver entre 2 et 8 °C, ne pas congeler, protéger de la lumière ». Il se range donc comme les autres vaccins sensibles à la congélation, dans sa boîte, loin de l’évaporateur.</span></div>
         <div><span class="zl">Étage inférieur · moins sensibles à la chaleur</span><div class="chips" id="fr-low"></div></div>
         <div class="door"><span class="zl">Porte</span><span class="zt" style="color:var(--ink);font-weight:500">Bouteilles d’eau colorée : elles stabilisent la température.</span><span class="zt">Jamais de vaccins : la température y est trop élevée.</span></div>
       </div>
@@ -1255,6 +1255,14 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
         <li>Ni nourriture, ni boisson, ni autre médicament avec les vaccins.</li>
       </ul>
     </div>
+    <div class="card"><h3>Autres réfrigérateurs : où ranger&nbsp;?</h3>
+      <p class="note" style="margin:0">La fiche PNI ci-dessus concerne le réfrigérateur vertical avec le compartiment de congélation en haut. Pour les réfrigérateurs ménagers, le PNI ne donne pas de schéma : les conseils ci-dessous sont des <b>déductions de Vaccin’Assist</b>, construites sur les règles générales du PNI et du CDC (voir les sources). En cas de doute, suivre l’avis du responsable de la chaîne du froid.</p>
+      <p class="note" style="margin:8px 0 0"><b>La règle commune.</b> La zone la plus froide est près du congélateur, de l’évaporateur ou de la sortie d’air froid. Les vaccins vivants qui supportent le froid (VPO, RR, puis BCG) peuvent y aller ; les vaccins sensibles à la congélation (HB, Td, DTC, Penta, VPI, PCV, Rota, HPV) restent loin de cette zone. Jamais de vaccins ni de solvants dans la porte, les bacs à légumes ou le congélateur.</p>
+    </div>
+    <details class="card faq"><summary><h3>Congélateur en haut</h3></summary><p>C’est la disposition de la fiche PNI : la suivre telle quelle. Étage du haut, sous le congélateur : VPO, RR, BCG. Étage du milieu : VPI, Penta, DTC, Rota, Td, et HPV (déduction, voir plus haut). Étage du bas : HB, PCV, solvants. Ne rien placer juste sous la sortie d’air froid. Bouteilles d’eau dans la porte et au fond du bas.</p></details>
+    <details class="card faq"><summary><h3>Congélateur en bas</h3></summary><p><b>Déduction.</b> Le froid du congélateur remonte par une sortie d’air, souvent en haut au fond du compartiment réfrigérateur, mais sa place change selon les modèles. D’abord, repérer la zone la plus froide : laisser le thermomètre 24 heures sur chaque étagère et noter les relevés. Ensuite : VPO, RR et BCG sur l’étagère la plus froide, sans toucher la sortie d’air ; les vaccins sensibles à la congélation sur les étagères du milieu ; les solvants avec leur vaccin ou sur l’étagère du milieu, jamais au contact de l’air froid. Le bas du compartiment est souvent occupé par les bacs à légumes : ne pas y ranger de vaccins, y mettre des bouteilles d’eau.</p></details>
+    <details class="card faq"><summary><h3>Deux portes (congélateur sur le côté)</h3></summary><p><b>Déduction.</b> Le congélateur partage une paroi avec le réfrigérateur : cette paroi et les sorties d’air froid (souvent en haut et le long de la paroi) sont les zones à risque de congélation. Garder tous les vaccins à 5 à 8 cm des parois, surtout de la paroi du congélateur. Repérer l’étagère la plus froide avec le thermomètre (24 heures par étagère). VPO, RR et BCG du côté de la paroi du congélateur ou sur l’étagère la plus froide ; les vaccins sensibles à la congélation au centre des étagères du milieu, côté extérieur. Les étagères sont étroites : remplir au plus la moitié pour laisser l’air circuler. Bouteilles d’eau dans la porte et en bas.</p></details>
+    <p class="src-line">Sources : fiche PNI « Rangement des vaccins dans le réfrigérateur vertical » ; séminaire PNI sur la chaîne de froid (février 2017), règles des réfrigérateurs à ouverture frontale (vivants atténués en haut, DTC, VAT, Penta, HepB, BCG, Rota et diluants aux étages intermédiaires, loin de l’évaporateur, jamais dans la porte) ; CDC, <i>Vaccine Storage Units</i> : réfrigérateur ménager en dernier recours, rien sous la sortie d’air froid, ni dans la porte ni dans les bacs, vaccins à distance des parois, du plafond et du plancher, bouteilles d’eau en haut, dans la porte et en bas ; fiche technique PNI du vaccin HPV (circulaire DP-19/2022).</p>
     <div class="card"><h3>Sensibilité des vaccins</h3><div class="rank" id="fr-rank"></div></div>
     <div class="card"><h3>Entretien du réfrigérateur</h3>
       <ul class="ci">
@@ -2471,7 +2479,7 @@ const vialSvg = (kind) => {
 };
 function renderFroid() {
   $('#fr-top').innerHTML = ['VPO','RR','BCG'].map(k => chip({ v:k, l:k })).join('');
-  $('#fr-mid').innerHTML = ['VPI','Penta','DTC','Rota','Td'].map(k => chip({ v:k, l:k })).join('');
+  $('#fr-mid').innerHTML = ['VPI','Penta','DTC','Rota'].map(k => chip({ v:k, l:k })).join('') + chip({ v:'Td', l:'Td (ex-VAT)' }) + chip({ v:'HPV', l:'HPV*' });
   $('#fr-low').innerHTML = ['HB','PCV'].map(k => chip({ v:k, l:k })).join('') + '<span class="chip" style="background:var(--surface);border:1px solid var(--line)">Solvants</span>';
   $('#fr-rank').innerHTML = FR_RANK.map(g => `<div><h4>${g.t}</h4><ol>${g.l.map(r => `<li>${r.map(k => chip({ v:k, l:k })).join('')}</li>`).join('')}</ol><div class="ends"><span>↑ plus sensible</span><span>moins sensible ↓</span></div></div>`).join('');
   const vv = $('#vvm');
