@@ -1241,7 +1241,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
       <div class="fridge">
         <div class="frz"><span class="zl">Compartiment de congélation</span><span class="zt">Accumulateurs de froid. Jamais les solvants : les flacons casseraient.</span></div>
         <div><span class="zl">Étage supérieur · plus sensibles à la chaleur</span><div class="chips" id="fr-top"></div></div>
-        <div><span class="zl">Étage moyen</span><div class="chips" id="fr-mid"></div></div>
+        <div><span class="zl">Étage moyen</span><div class="chips" id="fr-mid"></div><span class="zt" style="color:var(--muted);font-size:.76rem">Td : la fiche PNI écrit « VAT », ancien nom du vaccin, remplacé officiellement par le Td.<br>* HPV : absent de la fiche PNI de rangement. Sa place à l’étage moyen est une déduction de Vaccin’Assist, non une consigne officielle. Elle s’appuie sur la fiche technique PNI du vaccin HPV (annexe de la circulaire DP-19/2022 du 6 octobre 2022) : « conserver entre 2 et 8 °C, ne pas congeler, protéger de la lumière ». Il se range donc comme les autres vaccins sensibles à la congélation, dans sa boîte, loin de l’évaporateur.</span></div>
         <div><span class="zl">Étage inférieur · moins sensibles à la chaleur</span><div class="chips" id="fr-low"></div></div>
         <div class="door"><span class="zl">Porte</span><span class="zt" style="color:var(--ink);font-weight:500">Bouteilles d’eau colorée : elles stabilisent la température.</span><span class="zt">Jamais de vaccins : la température y est trop élevée.</span></div>
       </div>
@@ -1266,7 +1266,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
         <li>Réfrigérateur à gaz : vérifier la charge de gaz.</li>
       </ul>
     </div>
-    <p class="src-line">Sources : fiche PNI « Rangement des vaccins dans le réfrigérateur vertical » ; Manuel pratique PNI 2016, chapitre 3, p. 41 à 52 ; séminaire PNI sur la chaîne de froid (février 2017).</p>
+    <p class="src-line">Sources : fiche PNI « Rangement des vaccins dans le réfrigérateur vertical » ; Manuel pratique PNI 2016, chapitre 3, p. 41 à 52 ; séminaire PNI sur la chaîne de froid (février 2017) ; fiche technique PNI du vaccin HPV (circulaire DP-19/2022).</p>
   </section>
 
   <!-- FROID : contrôles -->
@@ -2471,7 +2471,7 @@ const vialSvg = (kind) => {
 };
 function renderFroid() {
   $('#fr-top').innerHTML = ['VPO','RR','BCG'].map(k => chip({ v:k, l:k })).join('');
-  $('#fr-mid').innerHTML = ['VPI','Penta','DTC','Rota','Td'].map(k => chip({ v:k, l:k })).join('');
+  $('#fr-mid').innerHTML = ['VPI','Penta','DTC','Rota'].map(k => chip({ v:k, l:k })).join('') + chip({ v:'Td', l:'Td (ex-VAT)' }) + chip({ v:'HPV', l:'HPV*' });
   $('#fr-low').innerHTML = ['HB','PCV'].map(k => chip({ v:k, l:k })).join('') + '<span class="chip" style="background:var(--surface);border:1px solid var(--line)">Solvants</span>';
   $('#fr-rank').innerHTML = FR_RANK.map(g => `<div><h4>${g.t}</h4><ol>${g.l.map(r => `<li>${r.map(k => chip({ v:k, l:k })).join('')}</li>`).join('')}</ol><div class="ends"><span>↑ plus sensible</span><span>moins sensible ↓</span></div></div>`).join('');
   const vv = $('#vvm');
