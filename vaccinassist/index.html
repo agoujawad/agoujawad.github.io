@@ -395,6 +395,23 @@ details.faq summary h3 { margin: 0; font-size: .95rem; flex: 1; min-width: 0; }
 details.faq summary::after { content: "+"; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--grad-b); transition: transform .2s; }
 details.faq[open] summary::after { transform: rotate(45deg); }
 details.faq p { margin: 0; padding: 0 16px 14px; font-size: .88rem; }
+details.rvr .rvr-b { display: grid; gap: 12px; padding: 0 16px 16px; }
+.rvr-st { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rvr-st > div { border-radius: 14px; padding: 10px 12px; display: grid; gap: 2px; font-size: .8rem; }
+.rvr-st .rt { background: #e3f0fb; } .rvr-st .rr { background: #fdebd6; }
+.rvr-st .k { font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.rvr-st b { font-family: var(--font-display); font-size: .92rem; }
+.rvr-st em { font-style: normal; font-weight: 700; } .rvr-st .rt em { color: #0a6fb8; } .rvr-st .rr em { color: #b35a00; }
+.rvr-mx { display: grid; gap: 6px; font-size: .78rem; }
+.rvr-mx .ax, .rvr-mx .ln { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 4px; align-items: stretch; }
+.rvr-mx .ax span { font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: center; }
+.rvr-mx .v { font-weight: 600; align-self: center; line-height: 1.25; }
+.rvr-mx .b, .rvr-mx .o, .rvr-mx .c { border-radius: 10px; padding: 7px 6px; text-align: center; font-weight: 700; display: grid; place-items: center; }
+.rvr-mx .b { background: #0a6fb8; color: #fff; } .rvr-mx .o { background: #f08a3c; color: #fff; }
+.rvr-mx .c { grid-column: span 2; background: linear-gradient(90deg, #0a6fb8, #f08a3c); color: #fff; font-weight: 600; }
+.rvr-ex { display: grid; gap: 7px; font-size: .8rem; }
+.rvr-ex .pill { margin-right: 4px; }
+details.rvr .rvr-b p { padding: 0; }
 details.faq .faq-btn { margin: 0 16px 14px; }
 
 /* ---------- À propos ---------- */
@@ -836,6 +853,36 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--glow-b
   </section>
 
   <!-- RATTRAPAGE -->
+  <section id="p-ratt-regles" role="tabpanel" hidden>
+    <div class="card"><h3>Routine ou Rattrapage&nbsp;?</h3>
+        <p class="note" style="margin:0">Règle d’<b>enregistrement</b>, pas règle médicale : la dose manquante se donne dans tous les cas. Seule change la colonne du registre.</p>
+        <div class="rvr-st">
+          <div class="rt"><span class="k">Avant l’âge limite</span><b>En retard</b><span>Encore dans sa cohorte d’âge.</span><em>→ Routine</em></div>
+          <div class="rr"><span class="k">À partir de l’âge limite</span><b>Incomplètement vacciné</b><span>Sorti de la cohorte d’âge.</span><em>→ Rattrapage (hors cible)</em></div>
+        </div>
+    </div>
+    <div class="card"><h3>Âge limite par vaccin</h3>
+        <div class="rvr-mx">
+          <div class="ax"><span></span><span>Routine</span><span>Rattrapage</span></div>
+          <div class="ln"><span class="v">BCG, HB naissance, Penta 1–3, PCV 1–3, VPO 1–3, VPI</span><span class="b">avant 12 mois</span><span class="o">dès 12 mois</span></div>
+          <div class="ln"><span class="v">RR1</span><span class="b">9 à 11 mois</span><span class="o">dès 12 mois</span></div>
+          <div class="ln"><span class="v">RR2, rappel Penta (18 mois)</span><span class="b">avant 24 mois</span><span class="o">dès 24 mois</span></div>
+          <div class="ln"><span class="v">Rappel DTC-VPO (5 ans), HPV (11 ans)</span><span class="c">Âge cible, puis classes d’âge élargies</span></div>
+        </div>
+        <p class="note" style="margin:0">Le jour du 1<sup>er</sup> (ou du 2<sup>e</sup>) anniversaire, l’enfant change de colonne dans les registres.</p>
+    </div>
+    <div class="card"><h3>Exemples</h3>
+        <div class="rvr-ex">
+
+          <div><span class="pill" style="background:var(--late-bg);color:var(--late)">En retard</span> 4 mois, sans Penta 1 → Routine. On parle de « zéro dose » (OMS) s’il n’a toujours aucune dose de Penta à 12 mois.</div>
+          <div><span class="pill" style="background:var(--late-bg);color:var(--late)">En retard</span> 10 mois, sans RR1 → Routine (encore dans la cible des moins d’un an).</div>
+          <div><span class="pill" style="background:#fdebd6;color:#a14d00">Incomplet</span> 15 mois, sans Penta 3 ni RR1 → Rattrapage.</div>
+          <div><span class="pill" style="background:var(--ok-bg,#dff5ee);color:var(--ok,#06704f)">Complet</span> 6 ans, toutes les doses dont les rappels DTC et VPO de 5 ans.</div>
+        </div>
+    </div>
+    <p class="src-line" style="margin:0">Sources : fiche journalière de vaccination du SREC (colonnes 0–11 mois et 12–59 mois, p. 8) ; formation PNI « Matrice de bascule : Routine vs Rattrapage (Limites PNI) », diffusée en décembre 2026. La limite de 24 mois vient de cette formation.</p>
+
+  </section>
   <section id="p-ratt" role="tabpanel" hidden>
     <div class="form">
       <label for="r-dob">Date de naissance<input type="date" id="r-dob"></label>
@@ -2591,7 +2638,7 @@ const ICONS = { routine:'syringe', ratt:'history', secu:'shield', prat:'hand', c
 const NAV = {
   routine: { title:'Vaccination de routine', sub:'Doses dues aujourd’hui et prochains rendez-vous',
     parts:[ { id:'p-enfant', l:'Enfants', i:'baby' }, { id:'p-femme', l:'Femmes (Td)', i:'woman' } ] },
-  ratt: { title:'Vaccination de rattrapage', sub:'Plan de rattrapage selon l’âge et les doses reçues', parts:[ { id:'p-ratt' } ] },
+  ratt: { title:'Vaccination de rattrapage', sub:'Plan de rattrapage selon l’âge et les doses reçues', parts:[ { id:'p-ratt', l:'Plan', i:'list' }, { id:'p-ratt-regles', l:'Règles', i:'book' } ] },
   cal: { title:'Calendrier national', sub:'Calendrier National de Vaccination en vigueur',
     parts:[ { id:'p-cal-enf', l:'Enfant', i:'baby' }, { id:'p-cal-fem', l:'Femme (Td)', i:'woman' } ] },
   secu: { title:'Contre-indications', sub:'Sécurité vaccinale : vacciner, différer ou demander l’avis du médecin',
